@@ -1,10 +1,6 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الوحدة 2 – الدرس 4: صوت /p/ | المعلمة أماني شرايره</title>
-<style>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الوحدة 2 – الدرس 4: صوت /p/ | المعلمة أماني شرايره</title><style>
 :root{--p:#5b2a86;--g:#c9971c;--pl:#f3ecfa;--gl:#fff6df}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;background:#fff;color:#1a1a1a}
@@ -27,63 +23,14 @@ button.playing,.big.playing{background:var(--gl);transform:scale(.97)}
 .play{font-size:16px;color:var(--g)}
 .sent{width:100%;font-size:32px}
 footer{text-align:center;font-size:14px;color:#555;padding:16px 8px 26px;border-top:2px dashed var(--g);margin-top:8px}
-</style>
-</head>
-<body>
-<header>
-  <h1>الوحدة 2 – الدرس 4: صوت <span dir="ltr">/p/</span></h1>
-  <p>إعداد المعلمة: أماني شرايره</p>
-</header>
-<main>
-
-<section>
-  <h2>🔊 اسمع الصوت</h2>
-  <p class="tip">اضغط واسمع الصوت، ثم ردّده مع طفلك. صوت <span dir="ltr">/p/</span> قصير، وفيه نفخة هواء بلا حركة بعده.</p>
-  <button class="big" data-a="sound-p"><span class="L">P<span>p</span></span><span class="play">▶ اضغط</span></button>
-</section>
-
-<section>
-  <h2>🖼️ كلمات تبدأ بصوت <span dir="ltr">/p/</span></h2>
-  <div class="grid">
-    <button class="w" data-a="pig"><span class="e">🐷</span><span><b>p</b>ig</span></button>
-    <button class="w" data-a="pen"><span class="e">🖊️</span><span><b>p</b>en</span></button>
-    <button class="w" data-a="pizza"><span class="e">🍕</span><span><b>p</b>izza</span></button>
-    <button class="w" data-a="panda"><span class="e">🐼</span><span><b>p</b>anda</span></button>
-    <button class="w" data-a="pin"><span class="e">📌</span><span><b>p</b>in</span></button>
-  </div>
-</section>
-
-<section>
-  <h2>📖 هيّا نقرأ</h2>
-  <p class="tip">دع طفلك يقرأ الكلمة من الكتاب أولاً، ثم اضغط ليتأكد من قراءته.</p>
-  <div class="grid three">
-    <button class="w" data-a="at">at</button>
-    <button class="w" data-a="sat">sat</button>
-    <button class="w" data-a="pat"><span><b>p</b>at</span></button>
-    <button class="w" data-a="tap"><span>ta<b>p</b></span></button>
-    <button class="w" data-a="taps"><span>ta<b>p</b>s</span></button>
-    <button class="w" data-a="pats"><span><b>p</b>ats</span></button>
-  </div>
-</section>
-
-<section>
-  <h2>✏️ الجملة</h2>
-  <button class="w sent" data-a="sentence">🧒🪑 Pat sat.</button>
-</section>
-
-</main>
+.grid.one{grid-template-columns:1fr}</style></head><body>
+<header><h1>الوحدة 2 – الدرس 4: صوت /p/</h1><p>إعداد المعلمة: أماني شرايره</p></header>
+<main><section><h2>🔊 اسمع الصوت</h2><p class="tip">اضغط لتسمع صوت الحرف p (لا اسمه)، وردّده مع طفلك.</p><div class="grid one"><button class="w" data-a="sounds/sound-p"><span>Pp  /p/</span></button></div></section><section><h2>🖼️ كلمات تبدأ بالصوت</h2><div class="grid"><button class="w" data-a="words/pig"><span class="e">🐷</span><span>pig</span></button><button class="w" data-a="words/pen"><span class="e">🖊️</span><span>pen</span></button><button class="w" data-a="words/pizza"><span class="e">🍕</span><span>pizza</span></button><button class="w" data-a="words/panda"><span class="e">🐼</span><span>panda</span></button><button class="w" data-a="words/pin"><span class="e">📌</span><span>pin</span></button></div></section><section><h2>📖 هيّا نقرأ</h2><p class="tip">دع طفلك يقرأ الكلمة من الكتاب أولاً، ثم اضغط: ستسمع الأصوات منفصلة ثم الكلمة.</p><div class="grid three"><button class="w" data-a="blend/at"><span>at</span></button><button class="w" data-a="blend/sat"><span>sat</span></button><button class="w" data-a="blend/pat"><span>pat</span></button><button class="w" data-a="blend/tap"><span>tap</span></button><button class="w" data-a="blend/taps"><span>taps</span></button><button class="w" data-a="blend/pats"><span>pats</span></button></div></section><section><h2>✏️ الجملة</h2><div class="grid one"><button class="w" data-a="sent/pat-sat"><span class="e">🧒🪑</span><span>Pat sat.</span></button></div></section></main>
 <footer>الدوسيات الشاملة للمعلمة أماني شرايره<br><span dir="ltr">☎ 0798824216</span></footer>
 <script>
 let cur=null;
-document.querySelectorAll('[data-a]').forEach(b=>{
-  b.addEventListener('click',()=>{
-    if(cur){cur.pause();document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));}
-    const f=b.dataset.a.startsWith('sound-')?'../audio/sounds/'+b.dataset.a:'../audio/2-4/'+b.dataset.a; cur=new Audio(f+'.mp3');
-    b.classList.add('playing');
-    cur.onended=()=>b.classList.remove('playing');
-    cur.play().catch(()=>b.classList.remove('playing'));
-  });
-});
-</script>
-</body>
-</html>
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{
+ if(cur){cur.pause();document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));}
+ cur=new Audio('../audio/'+b.dataset.a+'.mp3');b.classList.add('playing');
+ cur.onended=()=>b.classList.remove('playing');cur.play().catch(()=>b.classList.remove('playing'));}));
+</script></body></html>
