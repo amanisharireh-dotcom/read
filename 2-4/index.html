@@ -78,7 +78,7 @@ let cur=null;
 document.querySelectorAll('[data-a]').forEach(b=>{
   b.addEventListener('click',()=>{
     if(cur){cur.pause();document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));}
-    cur=new Audio('../audio/2-4/'+b.dataset.a+'.mp3');
+    const f=b.dataset.a.startsWith('sound-')?'../audio/sounds/'+b.dataset.a:'../audio/2-4/'+b.dataset.a; cur=new Audio(f+'.mp3');
     b.classList.add('playing');
     cur.onended=()=>b.classList.remove('playing');
     cur.play().catch(()=>b.classList.remove('playing'));
