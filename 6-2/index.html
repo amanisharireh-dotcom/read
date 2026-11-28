@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الوحدة 6 – الدرس 2: er · ir · ur | المعلمة أماني شرايره</title><style>
+:root{--p:#5b2a86;--g:#c9971c;--pl:#f3ecfa;--gl:#fff6df}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;background:#fff;color:#1a1a1a}
+header{background:var(--p);color:#fff;text-align:center;padding:18px 12px 14px;border-bottom:5px solid var(--g)}
+header h1{margin:0;font-size:22px}
+header p{margin:6px 0 0;font-size:15px;opacity:.95}
+main{max-width:560px;margin:0 auto;padding:14px}
+section{border:2px solid var(--p);border-radius:16px;padding:12px;margin:14px 0}
+h2{margin:0 0 10px;font-size:18px;color:var(--p)}
+.tip{background:var(--gl);border:2px solid var(--g);border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.6;margin:0 0 10px}
+.big{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;background:var(--pl);border:3px solid var(--p);border-radius:18px;padding:12px;cursor:pointer;font:inherit}
+.big .L{font-family:Andika,"Comic Sans MS",Arial,sans-serif;font-size:64px;font-weight:700;color:var(--p);direction:ltr}
+.big .L span{color:var(--g)}
+.grid{direction:ltr;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+button.w{display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--g);background:#fff;border-radius:14px;padding:10px 6px;font-size:24px;font-family:Andika,Arial,sans-serif;font-weight:700;cursor:pointer;direction:ltr;color:#1a1a1a;min-height:58px}
+button.w b{color:var(--p)}
+button.w .e{font-size:28px}
+button.playing,.big.playing{background:var(--gl);transform:scale(.97)}
+.play{font-size:16px;color:var(--g)}
+.sent{width:100%;font-size:32px}
+footer{text-align:center;font-size:14px;color:#555;padding:16px 8px 26px;border-top:2px dashed var(--g);margin-top:8px}
+.grid.one{grid-template-columns:1fr}.grid.one{grid-template-columns:1fr}.grid.one{grid-template-columns:1fr}</style></head><body>
+<header><h1>الوحدة 6 – الدرس 2: er · ir · ur</h1><p>إعداد المعلمة: أماني شرايره</p></header>
+<main><section><h2>⚡ القراءة السريعة</h2><p class="tip">اقرأ أولاً، ثم اضغط للتأكد.</p><div class="grid three"><button class="w" data-a="words/her"><span>her</span></button><button class="w" data-a="words/fern"><span>fern</span></button><button class="w" data-a="words/sister"><span>sister</span></button><button class="w" data-a="words/better"><span>better</span></button><button class="w" data-a="words/bird"><span>bird</span></button><button class="w" data-a="words/girl"><span>girl</span></button><button class="w" data-a="words/shirt"><span>shirt</span></button><button class="w" data-a="words/first"><span>first</span></button><button class="w" data-a="words/fur"><span>fur</span></button><button class="w" data-a="words/turn"><span>turn</span></button><button class="w" data-a="words/hurt"><span>hurt</span></button><button class="w" data-a="words/burn"><span>burn</span></button></div></section><section><h2>🐱 Tip – The Bird</h2><p class="tip">اسمع القصة، ثم اقرأها وحدك.</p><div class="grid one"><button class="w" data-a="story/u6-ep28"><span class="e">🐱</span><span>▶ The Bird</span></button></div></section></main>
+<footer>الدوسيات الشاملة للمعلمة أماني شرايره<br><span dir="ltr">☎ 0798824216</span></footer>
+<script>
+let cur=null;
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{
+ if(cur){cur.pause();document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));}
+ cur=new Audio('../audio/'+b.dataset.a+'.mp3');b.classList.add('playing');
+ cur.onended=()=>b.classList.remove('playing');cur.play().catch(()=>b.classList.remove('playing'));}));
+</script></body></html>
