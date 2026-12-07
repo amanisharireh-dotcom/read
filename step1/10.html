@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تأسيس القراءة: الخطوة الأولى – صفحة 10 | المعلمة أماني شرايره</title><style>*{box-sizing:border-box}body{margin:0;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;background:#fff;color:#1a1a1a}
+header{background:#5b2a86;color:#fff;text-align:center;padding:16px 12px 12px;border-bottom:5px solid #c9971c}header h1{margin:0;font-size:22px}header p{margin:6px 0 0;font-size:15px}
+main{max-width:560px;margin:0 auto;padding:14px}section{border:2px solid #5b2a86;border-radius:16px;padding:12px;margin:14px 0}h2{margin:0 0 10px;font-size:18px;color:#5b2a86;direction:ltr;text-align:left;font-family:Arial,sans-serif}
+.grid{direction:ltr;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.grid.one{grid-template-columns:1fr}
+button{display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid #c9971c;background:#fff;border-radius:14px;padding:10px 6px;font-size:24px;font-family:Andika,"Comic Sans MS",Arial,sans-serif;font-weight:700;cursor:pointer;color:#1a1a1a;min-height:58px;width:100%}
+button.snd{color:#5b2a86}button.playing{background:#fff6df;transform:scale(.97)}.s{font-size:21px;justify-content:flex-start;text-align:left}
+.all{background:#5b2a86;color:#fff;border-color:#5b2a86;font-size:18px;margin-bottom:10px}
+footer{text-align:center;font-size:14px;color:#555;padding:16px 8px 26px;border-top:2px dashed #c9971c;margin-top:8px}</style></head><body>
+<header><h1>تأسيس القراءة: الخطوة الأولى – صفحة 10</h1><p>إعداد المعلمة: أماني شرايره</p></header>
+<main><p style="text-align:center;font-size:16px">اضغط على أي زر لتسمع، أو «تشغيل الكل».</p><section><h2>Letter T t</h2><button class="all">▶ تشغيل الكل</button><div class="grid"><button class="snd" data-a="../audio/sounds/sound-t.mp3">🔊 /t/</button><button class="" data-a="../audio/words/tiger.mp3">🔊 tiger</button></div></section><section><h2>Words</h2><button class="all">▶ تشغيل الكل</button><div class="grid"><button class="" data-a="../audio/words/at.mp3">🔊 at</button></div></section></main>
+<footer>الدوسيات الشاملة للمعلمة أماني شرايره<br><span dir="ltr">☎ 0798824216</span></footer><script>
+let cur=null,q=[];
+function stop(){if(cur){cur.pause();cur=null}q=[];document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'))}
+function play(b,next){cur=new Audio(b.dataset.a);b.classList.add('playing');cur.onended=()=>{b.classList.remove('playing');next&&next()};cur.play().catch(()=>{b.classList.remove('playing');next&&next()})}
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{stop();play(b)}));
+document.querySelectorAll('.all').forEach(a=>a.addEventListener('click',()=>{stop();q=[...a.parentNode.querySelectorAll('[data-a]')];const go=()=>{const b=q.shift();if(b)setTimeout(()=>play(b,go),350)};go()}));
+</script></body></html>
