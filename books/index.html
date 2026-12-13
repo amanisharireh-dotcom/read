@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة المعلمة أماني شرايره</title>
+<meta name="description" content="الدوسيات الشاملة للغة الإنجليزية للمعلمة أماني شرايره – توصيل لجميع مناطق المملكة">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--purple:#3b1f78;--purple2:#5b34b0;--gold:#d9a521;--pink:#e83e8c;--blue:#2c4fe0;--soft:#f4f0ff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Noto Naskh Arabic',serif;background:#fff;color:#1a1a2e;line-height:1.7}
+  img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+  .wrap{max-width:620px;margin:0 auto;padding:0 14px}
+
+  /* header */
+  header{background:linear-gradient(135deg,var(--purple) 0%,var(--purple2) 60%,var(--pink) 130%);color:#fff;
+         text-align:center;padding:28px 16px 34px;border-radius:0 0 28px 28px}
+  header h1{font-size:27px;font-weight:700}
+  header p{font-size:16px;opacity:.95}
+  .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+  .badges span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:2px 12px;border-radius:20px;font-size:14px}
+
+  /* shelf */
+  h3.sec{font-size:21px;color:var(--purple);margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+  h3.sec::before{content:"";width:6px;height:24px;background:var(--gold);border-radius:3px}
+  .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(min-width:560px){.shelf{grid-template-columns:repeat(4,1fr);gap:12px}}
+  .shelf a{display:block;text-decoration:none;color:inherit;background:var(--soft);border-radius:14px;
+           padding:6px 4px 7px;text-align:center;border:1.5px solid #e6dcff;transition:transform .2s}
+  .shelf a:active{transform:scale(.97)}
+  .shelf img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
+  .shelf b{display:block;font-size:12.5px;color:var(--purple);margin-top:2px;line-height:1.45}
+  .shelf small{display:block;font-size:12px;color:var(--pink);font-weight:700}
+  .shelf .tap{display:inline-block;margin-top:4px;font-size:10.5px;color:#fff;background:var(--purple2);border-radius:10px;padding:1px 7px;line-height:1.7}
+
+  /* book section */
+  .book-sec{margin:34px 0 10px;padding:22px 14px 26px;border-radius:26px;background:linear-gradient(180deg,var(--soft) 0%,#fff 55%);
+            border:2px solid #e6dcff;scroll-margin-top:10px;display:none}
+  .book-sec.open{display:block}
+  .backbtn{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--purple);color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:6px 16px;border-radius:20px;cursor:pointer;margin-bottom:10px}
+  .backbtn.bottom{display:flex;margin:18px auto 0}
+  .book-sec h2{text-align:center;font-size:25px;color:var(--purple);line-height:1.5}
+  .book-sec .sub{text-align:center;font-size:16px;color:#555}
+
+  /* 3D book */
+  .stage{height:470px;display:flex;align-items:center;justify-content:center;perspective:1300px;
+         cursor:grab;touch-action:pan-y;user-select:none;position:relative}
+  .floor{position:absolute;bottom:30px;left:50%;width:290px;height:40px;transform:translateX(-50%);
+         background:radial-gradient(ellipse at center,rgba(40,20,90,.35) 0%,rgba(40,20,90,0) 70%);filter:blur(4px)}
+  .book3d{--bw:265px;--bh:375px;--bd:12px;width:var(--bw);height:var(--bh);position:relative;transform-style:preserve-3d;
+          transform:rotateX(4deg) rotateY(24deg)}
+  .face{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-size:100% 100%}
+  .f-front{width:var(--bw);height:var(--bh);transform:translateZ(calc(var(--bd)/2));border-radius:0 4px 4px 0;
+           box-shadow:inset 6px 0 10px -4px rgba(0,0,0,.35)}
+  .f-front::after{content:"";position:absolute;inset:0;border-radius:inherit;
+           background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.18) 50%,rgba(255,255,255,0) 60%)}
+  .f-back{width:var(--bw);height:var(--bh);transform:rotateY(180deg) translateZ(calc(var(--bd)/2));border-radius:0 4px 4px 0}
+  .f-spine{width:var(--bd);height:var(--bh);left:calc(var(--bd)/-2);transform:rotateY(-90deg)}
+  .f-pages{width:calc(var(--bd) - 2px);height:calc(var(--bh) - 6px);top:3px;left:calc(var(--bw) - var(--bd)/2);
+           transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#fdfdf8 0 1px,#e9e6dc 1px 2px)}
+  .f-top,.f-bottom{width:calc(var(--bw) - 3px);height:calc(var(--bd) - 2px);left:0;
+           background:repeating-linear-gradient(0deg,#fdfdf8 0 1px,#e9e6dc 1px 2px)}
+  .f-top{top:calc(var(--bd)/-2 + 3px);transform:rotateX(90deg)}
+  .f-bottom{bottom:calc(var(--bd)/-2 + 3px);transform:rotateX(-90deg)}
+  .hint{display:block;width:max-content;max-width:100%;margin:-6px auto 4px;font-size:14px;color:#7a5cc4;background:#efe9ff;padding:2px 14px;border-radius:20px}
+
+  /* blocks */
+  .block{margin-top:22px}
+  .block h4{font-size:19px;color:var(--purple);margin-bottom:8px}
+  .about{font-size:17px}
+  .feat{list-style:none;margin-top:8px}
+  .feat li{position:relative;padding:7px 38px 7px 6px;font-size:16.5px;border-bottom:1px dashed #e3dcf5}
+  .feat li:last-child{border-bottom:none}
+  .feat li::before{content:"✓";position:absolute;right:4px;top:8px;width:24px;height:24px;border-radius:50%;
+                   background:var(--pink);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .facts div{background:#fff;border:2px solid #e6dcff;border-radius:14px;text-align:center;padding:6px 4px}
+  .facts b{display:block;font-size:18px;color:var(--purple)}
+  .facts small{font-size:13px;color:#666}
+
+  /* gallery */
+  .gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+  .gallery figure{flex:0 0 72%;scroll-snap-align:center;background:#fff;border-radius:12px;
+                  box-shadow:0 4px 14px rgba(59,31,120,.18);overflow:hidden;cursor:zoom-in}
+  .gallery img{width:100%;display:block;aspect-ratio:709/1001;object-fit:cover}
+  .gallery figcaption{font-size:14.5px;text-align:center;padding:5px 6px;color:var(--purple);font-weight:700;background:var(--soft)}
+  .gt{font-size:16.5px;color:var(--pink);margin:14px 0 6px}.gt small{color:#888;font-weight:400;font-size:14px}
+  .swipe{font-size:13.5px;color:#777;text-align:center}
+
+  /* video */
+  .video{position:relative;width:100%;aspect-ratio:9/16;max-height:560px;border-radius:16px;overflow:hidden;
+         background:linear-gradient(135deg,var(--purple),var(--blue));display:flex;align-items:center;justify-content:center;color:#fff;text-align:center}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video .ph{font-size:18px;padding:20px}
+  .video .ph span{display:block;font-size:46px}
+
+  .vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
+  .vids .video{flex:0 0 78%;scroll-snap-align:center}
+  .vids .vt{font-size:14.5px;color:var(--purple);font-weight:700;text-align:center;margin-top:4px}
+  /* price + order */
+  .price{margin-top:22px;background:#fff;border:3px solid var(--gold);border-radius:20px;padding:14px;text-align:center}
+  .price .amt{font-size:34px;font-weight:700;color:var(--purple);line-height:1.3}
+  .price .amt small{font-size:18px}
+  .price .del{font-size:15px;color:#555}
+  .order{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;background:#1fa855;color:#fff;
+         text-decoration:none;font-size:20px;font-weight:700;padding:12px;border-radius:16px;box-shadow:0 4px 12px rgba(31,168,85,.35)}
+  .order svg{width:26px;height:26px;fill:#fff}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(15,8,35,.97);display:none;align-items:center;justify-content:center;z-index:50;touch-action:pinch-zoom}
+  .lb.on{display:flex}
+  .lb img{max-width:98vw;max-height:86vh;border-radius:6px;background:#fff}
+  .lb .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:16px}
+  .lb button{position:absolute;background:rgba(255,255,255,.16);color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:24px;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .lb .x{top:14px;left:14px}
+  .lb .nx{left:8px;top:calc(50% - 23px);background:rgba(91,52,176,.85)}
+  .lb .pv{right:8px;top:calc(50% - 23px);background:rgba(91,52,176,.85)}
+
+  footer{margin-top:30px;background:var(--purple);color:#fff;text-align:center;padding:20px 14px 26px;font-size:15px}
+  footer a{color:#ffd76a;text-decoration:none;font-weight:700}
+  footer .cr{opacity:.8;font-size:13px;margin-top:6px}
+</style>
+</head>
+<body oncontextmenu="return false">
+
+<header>
+  <h1>مكتبة المعلمة أماني شرايره</h1>
+  <p>الدوسيات الشاملة للغة الإنجليزية</p>
+  <div class="badges"><span>🚚 توصيل لجميع مناطق المملكة</span><span>📚 غير متوفرة في المكتبات</span></div>
+</header>
+
+<main class="wrap">
+
+  <h3 class="sec">دوسيات الصفوف</h3>
+  <div class="shelf">
+    <a href="#g2s1">
+      <img src="img/g2s1/thumb.jpg" alt="الدوسية الشاملة – الصف الثاني – الفصل الأول" loading="lazy">
+      <b>الدوسية الشاملة<br>الصف الثاني – الفصل الأول</b>
+      <small>4 دنانير</small>
+      <span class="tap">👆 انقر لمعاينة الدوسية</span>
+    </a>
+    <a href="#g2s2">
+      <img src="img/g2s2/thumb.jpg" alt="الدوسية الشاملة – الصف الثاني – الفصل الثاني" loading="lazy">
+      <b>الدوسية الشاملة<br>الصف الثاني – الفصل الثاني</b>
+      <small>4 دنانير</small>
+      <span class="tap">👆 انقر لمعاينة الدوسية</span>
+    </a>
+    <a href="#g3s1">
+      <img src="img/g3s1/thumb.jpg" alt="الدوسية الشاملة – الصف الثالث – الفصل الأول" loading="lazy">
+      <b>الدوسية الشاملة<br>الصف الثالث – الفصل الأول</b>
+      <small>4 دنانير</small>
+      <span class="tap">👆 انقر لمعاينة الدوسية</span>
+    </a>
+    <a href="#g4s1">
+      <img src="img/g4s1/thumb.jpg" alt="الدوسية الشاملة – الصف الرابع – الفصل الأول" loading="lazy">
+      <b>الدوسية الشاملة<br>الصف الرابع – الفصل الأول</b>
+      <small>4 دنانير</small>
+      <span class="tap">👆 انقر لمعاينة الدوسية</span>
+    </a>
+    <a href="#g4s2">
+      <img src="img/g4s2/thumb.jpg" alt="الدوسية الشاملة – الصف الرابع – الفصل الثاني" loading="lazy">
+      <b>الدوسية الشاملة<br>الصف الرابع – الفصل الثاني</b>
+      <small>4 دنانير</small>
+      <span class="tap">👆 انقر لمعاينة الدوسية</span>
+    </a>
+    <a href="#g6s1">
+      <img src="img/g6s1/thumb.jpg" alt="الدوسية الشاملة – الصف السادس – الفصل الأول" loading="lazy">
+      <b>الدوسية الشاملة<br>الصف السادس – الفصل الأول</b>
+      <small>4 دنانير</small>
+      <span class="tap">👆 انقر لمعاينة الدوسية</span>
+    </a>
+    <a href="#g6s2">
+      <img src="img/g6s2/thumb.jpg" alt="الدوسية الشاملة – الصف السادس – الفصل الثاني" loading="lazy">
+      <b>الدوسية الشاملة<br>الصف السادس – الفصل الثاني</b>
+      <small>4 دنانير</small>
+      <span class="tap">👆 انقر لمعاينة الدوسية</span>
+    </a>
+    <a href="#g10s1">
+      <img src="img/g10s1/thumb.jpg" alt="الدوسية الشاملة – الصف العاشر – الفصل الأول" loading="lazy">
+      <b>الدوسية الشاملة<br>الصف العاشر – الفصل الأول</b>
+      <small>5 دنانير</small>
+      <span class="tap">👆 انقر لمعاينة الدوسية</span>
+    </a>
+    <a href="#g10s2">
+      <img src="img/g10s2/thumb.jpg" alt="الدوسية الشاملة – الصف العاشر – الفصل الثاني" loading="lazy">
+      <b>الدوسية الشاملة<br>الصف العاشر – الفصل الثاني</b>
+      <small>5 دنانير</small>
+      <span class="tap">👆 انقر لمعاينة الدوسية</span>
+    </a>
+    <a href="#g11s1">
+      <img src="img/g11s1/thumb.jpg" alt="الدوسية الشاملة – الصف الحادي عشر – الفصل الأول" loading="lazy">
+      <b>الدوسية الشاملة<br>الحادي عشر – الفصل الأول</b>
+      <small>6 دنانير</small>
+      <span class="tap">👆 انقر لمعاينة الدوسية</span>
+    </a>
+    <a href="#g11s2">
+      <img src="img/g11s2/thumb.jpg" alt="الدوسية الشاملة – الصف الحادي عشر – الفصل الثاني" loading="lazy">
+      <b>الدوسية الشاملة<br>الحادي عشر – الفصل الثاني</b>
+      <small>6 دنانير</small>
+      <span class="tap">👆 انقر لمعاينة الدوسية</span>
+    </a>
+  </div>
+  <h3 class="sec">كتب المهارات</h3>
+  <div class="shelf">
+    <a href="#rdg">
+      <img src="img/rdg/thumb.jpg" alt="تأسيس القراءة المتقدم" loading="lazy">
+      <b>تأسيس القراءة المتقدم<br>لجميع الأعمار</b>
+      <small>4 دنانير</small>
+      <span class="tap">👆 انقر لمعاينة الدوسية</span>
+    </a>
+    <a href="#lt">
+      <img src="img/lt/thumb.jpg" alt="Let's Talk! يلّا نحكي إنجليزي" loading="lazy">
+      <b>دوسية المحادثة<br>يلّا نحكي إنجليزي</b>
+      <small>4 دنانير</small>
+      <span class="tap">👆 انقر لمعاينة الدوسية</span>
+    </a>
+  </div>
+
+  <!-- ===== Grade 2 · Semester 1 ===== -->
+  <section class="book-sec" id="g2s1">
+    <button class="backbtn" type="button">→ رجوع للمكتبة</button>
+    <h2>الدوسية الشاملة للغة الإنجليزية<br>الصف الثاني – الفصل الأول</h2>
+    <div class="sub">Jordan Team Together 2 · النسخة الأخيرة</div>
+
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="book3d">
+        <div class="face f-front" style="background-image:url(img/g2s1/front.jpg)"></div>
+        <div class="face f-back" style="background-image:url(img/g2s1/back.jpg)"></div>
+        <div class="face f-spine" style="background-image:url(img/g2s1/spine.jpg)"></div>
+        <div class="face f-pages"></div><div class="face f-top"></div><div class="face f-bottom"></div>
+      </div>
+    </div>
+    <span class="hint">👆 حرّك الكتاب بإصبعك</span>
+
+    <div class="block">
+      <h4>عن الدوسية</h4>
+      <p class="about">كل ما يحتاجه طالب الصف الثاني في كتاب واحد. الدوسية بتشرح المنهاج كاملاً بالعربي خطوة بخطوة، فبيقدر الطالب يدرس لحاله، وبيقدر الأهل يتابعوا معه بسهولة حتى لو لغتهم الإنجليزية ضعيفة.</p>
+      <ul class="feat">
+        <li>توضيح جميع تمارين الكتابين، مع نصوص الاستماع الخاصة بها.</li>
+        <li>معاني المفردات مدعّمة بالصور.</li>
+        <li>أوراق عمل على النصوص + نموذج لحل المشروع.</li>
+        <li>شرح القواعد + أوراق عمل مع الإجابات.</li>
+        <li>كراسة خط.</li>
+        <li>ملحق القراءة المتقدمة.</li>
+      </ul>
+      <div class="facts" style="grid-template-columns:repeat(3,1fr)">
+        <div><b dir="ltr">143</b><small>صفحة</small></div>
+        <div><b dir="ltr">5</b><small>وحدات</small></div>
+        <div><b dir="ltr">A4</b><small>طباعة ملوّنة</small></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>شوف الدوسية من جوا</h4>
+      <div class="swipe" style="margin-bottom:6px">16 صفحة مختارة بجودة عالية</div>
+      <h5 class="gt">البداية <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g2s1/p1.jpg"><img src="img/g2s1/t_p1.jpg" alt="فهرس المحتويات" loading="lazy"><figcaption>فهرس المحتويات</figcaption></figure>
+        <figure data-full="img/g2s1/p18.jpg"><img src="img/g2s1/t_p18.jpg" alt="مفردات الوحدة بالصور" loading="lazy"><figcaption>مفردات الوحدة بالصور</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الطالب مشروح ومترجم <small>(6 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g2s1/p19.jpg"><img src="img/g2s1/t_p19.jpg" alt="افتتاح الوحدة" loading="lazy"><figcaption>افتتاح الوحدة</figcaption></figure>
+        <figure data-full="img/g2s1/p21.jpg"><img src="img/g2s1/t_p21.jpg" alt="القصة مع الترجمة" loading="lazy"><figcaption>القصة مع الترجمة</figcaption></figure>
+        <figure data-full="img/g2s1/p22.jpg"><img src="img/g2s1/t_p22.jpg" alt="تكملة القصة" loading="lazy"><figcaption>تكملة القصة</figcaption></figure>
+        <figure data-full="img/g2s1/p25.jpg"><img src="img/g2s1/t_p25.jpg" alt="الثقافة: متحف الأطفال" loading="lazy"><figcaption>الثقافة: متحف الأطفال</figcaption></figure>
+        <figure data-full="img/g2s1/p26.jpg"><img src="img/g2s1/t_p26.jpg" alt="ورقة عمل الثقافة" loading="lazy"><figcaption>ورقة عمل الثقافة</figcaption></figure>
+        <figure data-full="img/g2s1/p27.jpg"><img src="img/g2s1/t_p27.jpg" alt="نموذج حل المشروع" loading="lazy"><figcaption>نموذج حل المشروع</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب التمارين مع الحلول <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g2s1/p29.jpg"><img src="img/g2s1/t_p29.jpg" alt="افتتاح الوحدة" loading="lazy"><figcaption>افتتاح الوحدة</figcaption></figure>
+        <figure data-full="img/g2s1/p31.jpg"><img src="img/g2s1/t_p31.jpg" alt="القصة" loading="lazy"><figcaption>القصة</figcaption></figure>
+        <figure data-full="img/g2s1/p32.jpg"><img src="img/g2s1/t_p32.jpg" alt="المفردات والقواعد" loading="lazy"><figcaption>المفردات والقواعد</figcaption></figure>
+      </div>
+      <h5 class="gt">القواعد وأوراق العمل <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g2s1/p37.jpg"><img src="img/g2s1/t_p37.jpg" alt="شرح القواعد" loading="lazy"><figcaption>شرح القواعد</figcaption></figure>
+        <figure data-full="img/g2s1/p38.jpg"><img src="img/g2s1/t_p38.jpg" alt="ورقة عمل القواعد" loading="lazy"><figcaption>ورقة عمل القواعد</figcaption></figure>
+        <figure data-full="img/g2s1/p41.jpg"><img src="img/g2s1/t_p41.jpg" alt="الإجابات" loading="lazy"><figcaption>الإجابات</figcaption></figure>
+      </div>
+      <h5 class="gt">كراسة الخط وملحق القراءة <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g2s1/p42.jpg"><img src="img/g2s1/t_p42.jpg" alt="كراسة الخط" loading="lazy"><figcaption>كراسة الخط</figcaption></figure>
+        <figure data-full="img/g2s1/p140.jpg"><img src="img/g2s1/t_p140.jpg" alt="ملحق القراءة: أصوات الحروف" loading="lazy"><figcaption>ملحق القراءة: أصوات الحروف</figcaption></figure>
+      </div>
+      <div class="swipe">⟵ اسحب لتشوف باقي الصفحات · اكبس على الصفحة لتكبيرها</div>
+    </div>
+
+    <div class="block">
+      <h4>فيديو عن الدوسية</h4>
+      <div class="vids">
+        <div style="flex:0 0 100%;scroll-snap-align:center"><div class="video" style="flex:none"><video src="video/g2s11.mp4" poster="img/g2s1/poster1.jpg" controls playsinline preload="none" controlsList="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video></div></div>
+      </div>
+    </div>
+
+    <div class="price">
+      <div class="amt">4 <small>دنانير</small></div>
+      <div class="del">+ 2 دينار توصيل لجميع مناطق المملكة</div>
+      <a class="order" href="https://wa.me/962798824216?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D9%84%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%20-%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%A3%D9%88%D9%84" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+        اطلب الآن عبر واتساب
+      </a>
+    </div>
+    <button class="backbtn bottom" type="button">→ رجوع للمكتبة</button>
+  </section>
+
+  <!-- ===== Grade 2 · Semester 2 ===== -->
+  <section class="book-sec" id="g2s2">
+    <button class="backbtn" type="button">→ رجوع للمكتبة</button>
+    <h2>الدوسية الشاملة للغة الإنجليزية<br>الصف الثاني – الفصل الثاني</h2>
+    <div class="sub">Jordan Team Together 2 · النسخة الأخيرة</div>
+
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="book3d">
+        <div class="face f-front" style="background-image:url(img/g2s2/front.jpg)"></div>
+        <div class="face f-back" style="background-image:url(img/g2s2/back.jpg)"></div>
+        <div class="face f-spine" style="background-image:url(img/g2s2/spine.jpg)"></div>
+        <div class="face f-pages"></div><div class="face f-top"></div><div class="face f-bottom"></div>
+      </div>
+    </div>
+    <span class="hint">👆 حرّك الكتاب بإصبعك</span>
+
+    <div class="block">
+      <h4>عن الدوسية</h4>
+      <p class="about">كل ما يحتاجه طالب الصف الثاني في كتاب واحد. الدوسية بتشرح المنهاج كاملاً بالعربي خطوة بخطوة، فبيقدر الطالب يدرس لحاله، وبيقدر الأهل يتابعوا معه بسهولة حتى لو لغتهم الإنجليزية ضعيفة.</p>
+      <ul class="feat">
+        <li>توضيح جميع تمارين الكتابين، مع نصوص الاستماع الخاصة بها.</li>
+        <li>معاني المفردات مدعّمة بالصور.</li>
+        <li>أوراق عمل على النصوص + نموذج لحل المشروع.</li>
+        <li>شرح القواعد + أوراق عمل مع الإجابات.</li>
+        <li>كراسة خط.</li>
+        <li>ملحق القراءة المتقدمة.</li>
+      </ul>
+      <div class="facts" style="grid-template-columns:repeat(3,1fr)">
+        <div><b dir="ltr">143</b><small>صفحة</small></div>
+        <div><b dir="ltr">5</b><small>وحدات</small></div>
+        <div><b dir="ltr">A4</b><small>طباعة ملوّنة</small></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>شوف الدوسية من جوا</h4>
+      <div class="swipe" style="margin-bottom:6px">16 صفحة مختارة بجودة عالية</div>
+      <h5 class="gt">البداية <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g2s2/p1.jpg"><img src="img/g2s2/t_p1.jpg" alt="فهرس المحتويات" loading="lazy"><figcaption>فهرس المحتويات</figcaption></figure>
+        <figure data-full="img/g2s2/p18.jpg"><img src="img/g2s2/t_p18.jpg" alt="مفردات الوحدة بالصور" loading="lazy"><figcaption>مفردات الوحدة بالصور</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الطالب مشروح ومترجم <small>(6 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g2s2/p19.jpg"><img src="img/g2s2/t_p19.jpg" alt="افتتاح الوحدة" loading="lazy"><figcaption>افتتاح الوحدة</figcaption></figure>
+        <figure data-full="img/g2s2/p21.jpg"><img src="img/g2s2/t_p21.jpg" alt="القصة مع الترجمة" loading="lazy"><figcaption>القصة مع الترجمة</figcaption></figure>
+        <figure data-full="img/g2s2/p22.jpg"><img src="img/g2s2/t_p22.jpg" alt="تكملة القصة" loading="lazy"><figcaption>تكملة القصة</figcaption></figure>
+        <figure data-full="img/g2s2/p25.jpg"><img src="img/g2s2/t_p25.jpg" alt="الثقافة: حيوانات الأردن" loading="lazy"><figcaption>الثقافة: حيوانات الأردن</figcaption></figure>
+        <figure data-full="img/g2s2/p26.jpg"><img src="img/g2s2/t_p26.jpg" alt="ورقة عمل الثقافة" loading="lazy"><figcaption>ورقة عمل الثقافة</figcaption></figure>
+        <figure data-full="img/g2s2/p27.jpg"><img src="img/g2s2/t_p27.jpg" alt="نموذج حل المشروع" loading="lazy"><figcaption>نموذج حل المشروع</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب التمارين مع الحلول <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g2s2/p29.jpg"><img src="img/g2s2/t_p29.jpg" alt="افتتاح الوحدة" loading="lazy"><figcaption>افتتاح الوحدة</figcaption></figure>
+        <figure data-full="img/g2s2/p31.jpg"><img src="img/g2s2/t_p31.jpg" alt="القصة" loading="lazy"><figcaption>القصة</figcaption></figure>
+        <figure data-full="img/g2s2/p32.jpg"><img src="img/g2s2/t_p32.jpg" alt="المفردات والقواعد" loading="lazy"><figcaption>المفردات والقواعد</figcaption></figure>
+      </div>
+      <h5 class="gt">القواعد وأوراق العمل <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g2s2/p37.jpg"><img src="img/g2s2/t_p37.jpg" alt="شرح القواعد" loading="lazy"><figcaption>شرح القواعد</figcaption></figure>
+        <figure data-full="img/g2s2/p38.jpg"><img src="img/g2s2/t_p38.jpg" alt="ورقة عمل القواعد" loading="lazy"><figcaption>ورقة عمل القواعد</figcaption></figure>
+        <figure data-full="img/g2s2/p41.jpg"><img src="img/g2s2/t_p41.jpg" alt="الإجابات" loading="lazy"><figcaption>الإجابات</figcaption></figure>
+      </div>
+      <h5 class="gt">كراسة الخط وملحق القراءة <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g2s2/p42.jpg"><img src="img/g2s2/t_p42.jpg" alt="كراسة الخط" loading="lazy"><figcaption>كراسة الخط</figcaption></figure>
+        <figure data-full="img/g2s2/p140.jpg"><img src="img/g2s2/t_p140.jpg" alt="ملحق القراءة" loading="lazy"><figcaption>ملحق القراءة</figcaption></figure>
+      </div>
+      <div class="swipe">⟵ اسحب لتشوف باقي الصفحات · اكبس على الصفحة لتكبيرها</div>
+    </div>
+
+    <div class="block">
+      <h4>فيديو عن الدوسية</h4>
+      <div class="vids">
+        <div style="flex:0 0 100%;scroll-snap-align:center"><div class="video" style="flex:none"><video src="video/g2s21.mp4" poster="img/g2s2/poster1.jpg" controls playsinline preload="none" controlsList="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video></div></div>
+      </div>
+    </div>
+
+    <div class="price">
+      <div class="amt">4 <small>دنانير</small></div>
+      <div class="del">+ 2 دينار توصيل لجميع مناطق المملكة</div>
+      <a class="order" href="https://wa.me/962798824216?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D9%84%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%20-%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+        اطلب الآن عبر واتساب
+      </a>
+    </div>
+    <button class="backbtn bottom" type="button">→ رجوع للمكتبة</button>
+  </section>
+
+  <!-- ===== Grade 3 · Semester 1 ===== -->
+  <section class="book-sec" id="g3s1">
+    <button class="backbtn" type="button">→ رجوع للمكتبة</button>
+    <h2>الدوسية الشاملة للغة الإنجليزية<br>الصف الثالث – الفصل الأول</h2>
+    <div class="sub">Jordan Team Together 3 · النسخة الأخيرة</div>
+
+    <div class="stage" data-book="g3s1">
+      <div class="floor"></div>
+      <div class="book3d">
+        <div class="face f-front" style="background-image:url(img/g3s1/front.jpg)"></div>
+        <div class="face f-back" style="background-image:url(img/g3s1/back.jpg)"></div>
+        <div class="face f-spine" style="background-image:url(img/g3s1/spine.jpg)"></div>
+        <div class="face f-pages"></div><div class="face f-top"></div><div class="face f-bottom"></div>
+      </div>
+    </div>
+    <span class="hint">👆 حرّك الكتاب بإصبعك</span>
+
+    <div class="block">
+      <h4>عن الدوسية</h4>
+      <p class="about">كل ما يحتاجه طالب الصف الثالث في كتاب واحد. الدوسية بتشرح المنهاج كاملاً بالعربي خطوة بخطوة، فبيقدر الطالب يدرس لحاله، وبيقدر الأهل يتابعوا معه بسهولة حتى لو لغتهم الإنجليزية ضعيفة.</p>
+      <ul class="feat">
+        <li>ترجمة وتوضيح جميع تمارين كتاب الطالب وكتاب التمارين بدون استثناء، مع الإجابات ونصوص الاستماع.</li>
+        <li>معاني المفردات كاملة باللغتين، مدعّمة بالصور.</li>
+        <li>شرح النصوص والقصص + أوراق عمل مكثّفة على النصوص والقصص والمفردات + استخراجات.</li>
+        <li>شرح جميع دروس القواعد بأسلوب جذاب + أوراق عمل مكثّفة مع الإجابات وتبرير كل إجابة.</li>
+        <li>نموذج «اختبر نفسك» بعد كل وحدة.</li>
+        <li>نموذج حل مقترح لكل مشروع.</li>
+      </ul>
+      <div class="facts">
+        <div><b>137</b><small>صفحة</small></div>
+        <div><b>5</b><small>وحدات</small></div>
+        <div><b>A4</b><small>طباعة ملوّنة</small></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>شوف الدوسية من جوا</h4>
+      <div class="swipe" style="margin-bottom:6px">15 صفحة مختارة بجودة عالية</div>
+      <h5 class="gt">البداية <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g3s1/p1.jpg"><img src="img/g3s1/t_p1.jpg" alt="فهرس المحتويات" loading="lazy"><figcaption>فهرس المحتويات</figcaption></figure>
+        <figure data-full="img/g3s1/p15.jpg"><img src="img/g3s1/t_p15.jpg" alt="مفردات الوحدة بالصور" loading="lazy"><figcaption>مفردات الوحدة بالصور</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الطالب مشروح ومترجم <small>(5 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g3s1/p16.jpg"><img src="img/g3s1/t_p16.jpg" alt="صفحة افتتاح الوحدة" loading="lazy"><figcaption>صفحة افتتاح الوحدة</figcaption></figure>
+        <figure data-full="img/g3s1/p18.jpg"><img src="img/g3s1/t_p18.jpg" alt="القصة مع الترجمة" loading="lazy"><figcaption>القصة مع الترجمة</figcaption></figure>
+        <figure data-full="img/g3s1/p22.jpg"><img src="img/g3s1/t_p22.jpg" alt="المفردات والقواعد" loading="lazy"><figcaption>المفردات والقواعد</figcaption></figure>
+        <figure data-full="img/g3s1/p43.jpg"><img src="img/g3s1/t_p43.jpg" alt="الوحدة الثانية" loading="lazy"><figcaption>الوحدة الثانية</figcaption></figure>
+        <figure data-full="img/g3s1/p26.jpg"><img src="img/g3s1/t_p26.jpg" alt="نموذج حل المشروع" loading="lazy"><figcaption>نموذج حل المشروع</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب التمارين مع الحلول <small>(4 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g3s1/p28.jpg"><img src="img/g3s1/t_p28.jpg" alt="كتاب التمارين – الوحدة الأولى" loading="lazy"><figcaption>كتاب التمارين – الوحدة الأولى</figcaption></figure>
+        <figure data-full="img/g3s1/p31.jpg"><img src="img/g3s1/t_p31.jpg" alt="المفردات والقواعد" loading="lazy"><figcaption>المفردات والقواعد</figcaption></figure>
+        <figure data-full="img/g3s1/p56.jpg"><img src="img/g3s1/t_p56.jpg" alt="كتاب التمارين – الوحدة الثانية" loading="lazy"><figcaption>كتاب التمارين – الوحدة الثانية</figcaption></figure>
+        <figure data-full="img/g3s1/p109.jpg"><img src="img/g3s1/t_p109.jpg" alt="كتاب التمارين – الوحدة الرابعة" loading="lazy"><figcaption>كتاب التمارين – الوحدة الرابعة</figcaption></figure>
+      </div>
+      <h5 class="gt">القواعد وأوراق العمل <small>(4 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g3s1/p36.jpg"><img src="img/g3s1/t_p36.jpg" alt="شرح القواعد" loading="lazy"><figcaption>شرح القواعد</figcaption></figure>
+        <figure data-full="img/g3s1/p37.jpg"><img src="img/g3s1/t_p37.jpg" alt="ورقة عمل القواعد" loading="lazy"><figcaption>ورقة عمل القواعد</figcaption></figure>
+        <figure data-full="img/g3s1/p40.jpg"><img src="img/g3s1/t_p40.jpg" alt="الإجابات مع التبرير" loading="lazy"><figcaption>الإجابات مع التبرير</figcaption></figure>
+        <figure data-full="img/g3s1/p41.jpg"><img src="img/g3s1/t_p41.jpg" alt="اختبر نفسك" loading="lazy"><figcaption>اختبر نفسك</figcaption></figure>
+      </div>
+      <div class="swipe">⟵ اسحب لتشوف باقي الصفحات · اكبس على الصفحة لتكبيرها</div>
+    </div>
+
+    <div class="block">
+      <h4>فيديو عن الدوسية</h4>
+      <div class="video"><video src="video/g3s1.mp4" poster="img/g3s1/poster.jpg" controls playsinline preload="none" controlsList="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video></div>
+    </div>
+
+    <div class="price">
+      <div class="amt">4 <small>دنانير</small></div>
+      <div class="del">+ 2 دينار توصيل لجميع مناطق المملكة</div>
+      <a class="order" href="https://wa.me/962798824216?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D9%84%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20-%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%A3%D9%88%D9%84" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+        اطلب الآن عبر واتساب
+      </a>
+    </div>
+    <button class="backbtn bottom" type="button">→ رجوع للمكتبة</button>
+  </section>
+
+  <!-- ===== Grade 4 · Semester 1 ===== -->
+  <section class="book-sec" id="g4s1">
+    <button class="backbtn" type="button">→ رجوع للمكتبة</button>
+    <h2>الدوسية الشاملة للغة الإنجليزية<br>الصف الرابع – الفصل الأول</h2>
+    <div class="sub">Jordan Team Together 4 · النسخة الأخيرة</div>
+
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="book3d">
+        <div class="face f-front" style="background-image:url(img/g4s1/front.jpg)"></div>
+        <div class="face f-back" style="background-image:url(img/g4s1/back.jpg)"></div>
+        <div class="face f-spine" style="background-image:url(img/g4s1/spine.jpg)"></div>
+        <div class="face f-pages"></div><div class="face f-top"></div><div class="face f-bottom"></div>
+      </div>
+    </div>
+    <span class="hint">👆 حرّك الكتاب بإصبعك</span>
+
+    <div class="block">
+      <h4>عن الدوسية</h4>
+      <p class="about">كل ما يحتاجه طالب الصف الرابع في كتاب واحد. الدوسية بتشرح المنهاج كاملاً بالعربي خطوة بخطوة، فبيقدر الطالب يدرس لحاله، وبيقدر الأهل يتابعوا معه بسهولة حتى لو لغتهم الإنجليزية ضعيفة.</p>
+      <ul class="feat">
+        <li>توضيح وحل جميع تمارين كتاب الطالب وكتاب الأنشطة، مع الترجمة.</li>
+        <li>معاني المفردات كاملة، مدعّمة بالصور.</li>
+        <li>أوراق عمل على النصوص والقصص + نموذج لحل المشروع.</li>
+        <li>شرح مفصّل للقواعد + أوراق عمل مع الإجابات.</li>
+      </ul>
+      <div class="facts" style="grid-template-columns:repeat(3,1fr)">
+        <div><b dir="ltr">137</b><small>صفحة</small></div>
+        <div><b dir="ltr">5</b><small>وحدات</small></div>
+        <div><b dir="ltr">A4</b><small>طباعة ملوّنة</small></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>شوف الدوسية من جوا</h4>
+      <div class="swipe" style="margin-bottom:6px">15 صفحة مختارة بجودة عالية</div>
+      <h5 class="gt">البداية <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g4s1/p1.jpg"><img src="img/g4s1/t_p1.jpg" alt="فهرس المحتويات" loading="lazy"><figcaption>فهرس المحتويات</figcaption></figure>
+        <figure data-full="img/g4s1/p17.jpg"><img src="img/g4s1/t_p17.jpg" alt="مفردات الوحدة بالصور" loading="lazy"><figcaption>مفردات الوحدة بالصور</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الطالب مشروح ومترجم <small>(6 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g4s1/p18.jpg"><img src="img/g4s1/t_p18.jpg" alt="افتتاح الوحدة" loading="lazy"><figcaption>افتتاح الوحدة</figcaption></figure>
+        <figure data-full="img/g4s1/p20.jpg"><img src="img/g4s1/t_p20.jpg" alt="القصة مع الترجمة" loading="lazy"><figcaption>القصة مع الترجمة</figcaption></figure>
+        <figure data-full="img/g4s1/p24.jpg"><img src="img/g4s1/t_p24.jpg" alt="المفردات والقواعد" loading="lazy"><figcaption>المفردات والقواعد</figcaption></figure>
+        <figure data-full="img/g4s1/p27.jpg"><img src="img/g4s1/t_p27.jpg" alt="نموذج حل المشروع" loading="lazy"><figcaption>نموذج حل المشروع</figcaption></figure>
+        <figure data-full="img/g4s1/p29.jpg"><img src="img/g4s1/t_p29.jpg" alt="مهارة القراءة" loading="lazy"><figcaption>مهارة القراءة</figcaption></figure>
+        <figure data-full="img/g4s1/p30.jpg"><img src="img/g4s1/t_p30.jpg" alt="ورقة عمل القراءة" loading="lazy"><figcaption>ورقة عمل القراءة</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الأنشطة مع الحلول <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g4s1/p33.jpg"><img src="img/g4s1/t_p33.jpg" alt="المفردات" loading="lazy"><figcaption>المفردات</figcaption></figure>
+        <figure data-full="img/g4s1/p34.jpg"><img src="img/g4s1/t_p34.jpg" alt="القصة" loading="lazy"><figcaption>القصة</figcaption></figure>
+        <figure data-full="img/g4s1/p36.jpg"><img src="img/g4s1/t_p36.jpg" alt="المفردات والقواعد" loading="lazy"><figcaption>المفردات والقواعد</figcaption></figure>
+      </div>
+      <h5 class="gt">القواعد وأوراق العمل <small>(4 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g4s1/p41.jpg"><img src="img/g4s1/t_p41.jpg" alt="شرح القواعد" loading="lazy"><figcaption>شرح القواعد</figcaption></figure>
+        <figure data-full="img/g4s1/p43.jpg"><img src="img/g4s1/t_p43.jpg" alt="ظروف التكرار" loading="lazy"><figcaption>ظروف التكرار</figcaption></figure>
+        <figure data-full="img/g4s1/p44.jpg"><img src="img/g4s1/t_p44.jpg" alt="ورقة عمل القواعد" loading="lazy"><figcaption>ورقة عمل القواعد</figcaption></figure>
+        <figure data-full="img/g4s1/p45.jpg"><img src="img/g4s1/t_p45.jpg" alt="الإجابات" loading="lazy"><figcaption>الإجابات</figcaption></figure>
+      </div>
+      <div class="swipe">⟵ اسحب لتشوف باقي الصفحات · اكبس على الصفحة لتكبيرها</div>
+    </div>
+
+    <div class="block">
+      <h4>فيديو عن الدوسية</h4>
+      <div class="vids">
+        <div style="flex:0 0 100%;scroll-snap-align:center"><div class="video" style="flex:none"><video src="video/g4s11.mp4" poster="img/g4s1/poster1.jpg" controls playsinline preload="none" controlsList="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video></div></div>
+      </div>
+    </div>
+
+    <div class="price">
+      <div class="amt">4 <small>دنانير</small></div>
+      <div class="del">+ 2 دينار توصيل لجميع مناطق المملكة</div>
+      <a class="order" href="https://wa.me/962798824216?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D9%84%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%20-%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%A3%D9%88%D9%84" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+        اطلب الآن عبر واتساب
+      </a>
+    </div>
+    <button class="backbtn bottom" type="button">→ رجوع للمكتبة</button>
+  </section>
+
+  <!-- ===== Grade 4 · Semester 2 ===== -->
+  <section class="book-sec" id="g4s2">
+    <button class="backbtn" type="button">→ رجوع للمكتبة</button>
+    <h2>الدوسية الشاملة للغة الإنجليزية<br>الصف الرابع – الفصل الثاني</h2>
+    <div class="sub">Jordan Team Together 4 · النسخة الأخيرة</div>
+
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="book3d">
+        <div class="face f-front" style="background-image:url(img/g4s2/front.jpg)"></div>
+        <div class="face f-back" style="background-image:url(img/g4s2/back.jpg)"></div>
+        <div class="face f-spine" style="background-image:url(img/g4s2/spine.jpg)"></div>
+        <div class="face f-pages"></div><div class="face f-top"></div><div class="face f-bottom"></div>
+      </div>
+    </div>
+    <span class="hint">👆 حرّك الكتاب بإصبعك</span>
+
+    <div class="block">
+      <h4>عن الدوسية</h4>
+      <p class="about">كل ما يحتاجه طالب الصف الرابع في كتاب واحد. الدوسية بتشرح المنهاج كاملاً بالعربي خطوة بخطوة، فبيقدر الطالب يدرس لحاله، وبيقدر الأهل يتابعوا معه بسهولة حتى لو لغتهم الإنجليزية ضعيفة.</p>
+      <ul class="feat">
+        <li>توضيح وحل جميع تمارين كتاب الطالب وكتاب الأنشطة، مع الترجمة.</li>
+        <li>معاني المفردات كاملة، مدعّمة بالصور.</li>
+        <li>أوراق عمل على النصوص والقصص + نموذج لحل المشروع.</li>
+        <li>شرح مفصّل للقواعد + أوراق عمل مع الإجابات.</li>
+      </ul>
+      <div class="facts" style="grid-template-columns:repeat(3,1fr)">
+        <div><b dir="ltr">140</b><small>صفحة</small></div>
+        <div><b dir="ltr">5</b><small>وحدات</small></div>
+        <div><b dir="ltr">A4</b><small>طباعة ملوّنة</small></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>شوف الدوسية من جوا</h4>
+      <div class="swipe" style="margin-bottom:6px">15 صفحة مختارة بجودة عالية</div>
+      <h5 class="gt">البداية <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g4s2/p1.jpg"><img src="img/g4s2/t_p1.jpg" alt="فهرس المحتويات" loading="lazy"><figcaption>فهرس المحتويات</figcaption></figure>
+        <figure data-full="img/g4s2/p16.jpg"><img src="img/g4s2/t_p16.jpg" alt="مفردات الوحدة بالصور" loading="lazy"><figcaption>مفردات الوحدة بالصور</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الطالب مشروح ومترجم <small>(6 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g4s2/p17.jpg"><img src="img/g4s2/t_p17.jpg" alt="افتتاح الوحدة" loading="lazy"><figcaption>افتتاح الوحدة</figcaption></figure>
+        <figure data-full="img/g4s2/p19.jpg"><img src="img/g4s2/t_p19.jpg" alt="القصة مع الترجمة" loading="lazy"><figcaption>القصة مع الترجمة</figcaption></figure>
+        <figure data-full="img/g4s2/p23.jpg"><img src="img/g4s2/t_p23.jpg" alt="المفردات والقواعد" loading="lazy"><figcaption>المفردات والقواعد</figcaption></figure>
+        <figure data-full="img/g4s2/p26.jpg"><img src="img/g4s2/t_p26.jpg" alt="نموذج حل المشروع" loading="lazy"><figcaption>نموذج حل المشروع</figcaption></figure>
+        <figure data-full="img/g4s2/p28.jpg"><img src="img/g4s2/t_p28.jpg" alt="مهارة القراءة" loading="lazy"><figcaption>مهارة القراءة</figcaption></figure>
+        <figure data-full="img/g4s2/p29.jpg"><img src="img/g4s2/t_p29.jpg" alt="ورقة عمل القراءة" loading="lazy"><figcaption>ورقة عمل القراءة</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الأنشطة مع الحلول <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g4s2/p31.jpg"><img src="img/g4s2/t_p31.jpg" alt="المفردات" loading="lazy"><figcaption>المفردات</figcaption></figure>
+        <figure data-full="img/g4s2/p32.jpg"><img src="img/g4s2/t_p32.jpg" alt="القصة" loading="lazy"><figcaption>القصة</figcaption></figure>
+        <figure data-full="img/g4s2/p34.jpg"><img src="img/g4s2/t_p34.jpg" alt="المفردات والقواعد" loading="lazy"><figcaption>المفردات والقواعد</figcaption></figure>
+      </div>
+      <h5 class="gt">القواعد وأوراق العمل <small>(4 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g4s2/p39.jpg"><img src="img/g4s2/t_p39.jpg" alt="شرح القواعد" loading="lazy"><figcaption>شرح القواعد</figcaption></figure>
+        <figure data-full="img/g4s2/p40.jpg"><img src="img/g4s2/t_p40.jpg" alt="ورقة عمل القواعد" loading="lazy"><figcaption>ورقة عمل القواعد</figcaption></figure>
+        <figure data-full="img/g4s2/p42.jpg"><img src="img/g4s2/t_p42.jpg" alt="ورقة عمل 2" loading="lazy"><figcaption>ورقة عمل 2</figcaption></figure>
+        <figure data-full="img/g4s2/p43.jpg"><img src="img/g4s2/t_p43.jpg" alt="الإجابات" loading="lazy"><figcaption>الإجابات</figcaption></figure>
+      </div>
+      <div class="swipe">⟵ اسحب لتشوف باقي الصفحات · اكبس على الصفحة لتكبيرها</div>
+    </div>
+
+    <div class="block">
+      <h4>فيديو عن الدوسية</h4>
+      <div class="vids">
+        <div style="flex:0 0 100%;scroll-snap-align:center"><div class="video" style="flex:none"><video src="video/g4s21.mp4" poster="img/g4s2/poster1.jpg" controls playsinline preload="none" controlsList="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video></div></div>
+      </div>
+    </div>
+
+    <div class="price">
+      <div class="amt">4 <small>دنانير</small></div>
+      <div class="del">+ 2 دينار توصيل لجميع مناطق المملكة</div>
+      <a class="order" href="https://wa.me/962798824216?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D9%84%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%20-%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+        اطلب الآن عبر واتساب
+      </a>
+    </div>
+    <button class="backbtn bottom" type="button">→ رجوع للمكتبة</button>
+  </section>
+
+  <!-- ===== Grade 6 · Semester 1 ===== -->
+  <section class="book-sec" id="g6s1">
+    <button class="backbtn" type="button">→ رجوع للمكتبة</button>
+    <h2>الدوسية الشاملة للغة الإنجليزية<br>الصف السادس – الفصل الأول</h2>
+    <div class="sub">Jordan Team Together 6 · النسخة الأخيرة</div>
+
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="book3d">
+        <div class="face f-front" style="background-image:url(img/g6s1/front.jpg)"></div>
+        <div class="face f-back" style="background-image:url(img/g6s1/back.jpg)"></div>
+        <div class="face f-spine" style="background-image:url(img/g6s1/spine.jpg)"></div>
+        <div class="face f-pages"></div><div class="face f-top"></div><div class="face f-bottom"></div>
+      </div>
+    </div>
+    <span class="hint">👆 حرّك الكتاب بإصبعك</span>
+
+    <div class="block">
+      <h4>عن الدوسية</h4>
+      <p class="about">كل ما يحتاجه طالب الصف السادس في كتاب واحد. الدوسية بتشرح المنهاج كاملاً بالعربي خطوة بخطوة، فبيقدر الطالب يدرس لحاله، وبيقدر الأهل يتابعوا معه بسهولة حتى لو لغتهم الإنجليزية ضعيفة.</p>
+      <ul class="feat">
+        <li>توضيح وحل جميع تمارين كتاب الطالب وكتاب الأنشطة، مع الترجمة.</li>
+        <li>معاني المفردات كاملة، مدعّمة بالصور.</li>
+        <li>أوراق عمل على النصوص والقصص + نموذج لحل المشروع.</li>
+        <li>شرح مفصّل للقواعد + أوراق عمل مع الإجابات.</li>
+      </ul>
+      <div class="facts" style="grid-template-columns:repeat(3,1fr)">
+        <div><b dir="ltr">138</b><small>صفحة</small></div>
+        <div><b dir="ltr">5</b><small>وحدات</small></div>
+        <div><b dir="ltr">A4</b><small>طباعة ملوّنة</small></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>شوف الدوسية من جوا</h4>
+      <div class="swipe" style="margin-bottom:6px">14 صفحة مختارة بجودة عالية</div>
+      <h5 class="gt">البداية <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g6s1/p1.jpg"><img src="img/g6s1/t_p1.jpg" alt="فهرس المحتويات" loading="lazy"><figcaption>فهرس المحتويات</figcaption></figure>
+        <figure data-full="img/g6s1/p14.jpg"><img src="img/g6s1/t_p14.jpg" alt="مفردات الوحدة بالصور" loading="lazy"><figcaption>مفردات الوحدة بالصور</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الطالب مشروح ومترجم <small>(6 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g6s1/p16.jpg"><img src="img/g6s1/t_p16.jpg" alt="افتتاح الوحدة" loading="lazy"><figcaption>افتتاح الوحدة</figcaption></figure>
+        <figure data-full="img/g6s1/p20.jpg"><img src="img/g6s1/t_p20.jpg" alt="القصة مع الترجمة" loading="lazy"><figcaption>القصة مع الترجمة</figcaption></figure>
+        <figure data-full="img/g6s1/p22.jpg"><img src="img/g6s1/t_p22.jpg" alt="ورقة عمل القصة" loading="lazy"><figcaption>ورقة عمل القصة</figcaption></figure>
+        <figure data-full="img/g6s1/p24.jpg"><img src="img/g6s1/t_p24.jpg" alt="الثقافة" loading="lazy"><figcaption>الثقافة</figcaption></figure>
+        <figure data-full="img/g6s1/p26.jpg"><img src="img/g6s1/t_p26.jpg" alt="نموذج حل المشروع" loading="lazy"><figcaption>نموذج حل المشروع</figcaption></figure>
+        <figure data-full="img/g6s1/p28.jpg"><img src="img/g6s1/t_p28.jpg" alt="القراءة: مقابلات" loading="lazy"><figcaption>القراءة: مقابلات</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الأنشطة مع الحلول <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g6s1/p31.jpg"><img src="img/g6s1/t_p31.jpg" alt="المفردات" loading="lazy"><figcaption>المفردات</figcaption></figure>
+        <figure data-full="img/g6s1/p33.jpg"><img src="img/g6s1/t_p33.jpg" alt="القواعد" loading="lazy"><figcaption>القواعد</figcaption></figure>
+        <figure data-full="img/g6s1/p36.jpg"><img src="img/g6s1/t_p36.jpg" alt="الثقافة" loading="lazy"><figcaption>الثقافة</figcaption></figure>
+      </div>
+      <h5 class="gt">القواعد وأوراق العمل <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g6s1/p40.jpg"><img src="img/g6s1/t_p40.jpg" alt="شرح الأزمنة" loading="lazy"><figcaption>شرح الأزمنة</figcaption></figure>
+        <figure data-full="img/g6s1/p41.jpg"><img src="img/g6s1/t_p41.jpg" alt="ورقة عمل القواعد" loading="lazy"><figcaption>ورقة عمل القواعد</figcaption></figure>
+        <figure data-full="img/g6s1/p44.jpg"><img src="img/g6s1/t_p44.jpg" alt="الإجابات" loading="lazy"><figcaption>الإجابات</figcaption></figure>
+      </div>
+      <div class="swipe">⟵ اسحب لتشوف باقي الصفحات · اكبس على الصفحة لتكبيرها</div>
+    </div>
+
+    <div class="block">
+      <h4>فيديو عن الدوسية</h4>
+      <div class="vids">
+        <div style="flex:0 0 100%;scroll-snap-align:center"><div class="video" style="flex:none"><video src="video/g6s11.mp4" poster="img/g6s1/poster1.jpg" controls playsinline preload="none" controlsList="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video></div></div>
+      </div>
+    </div>
+
+    <div class="price">
+      <div class="amt">4 <small>دنانير</small></div>
+      <div class="del">+ 2 دينار توصيل لجميع مناطق المملكة</div>
+      <a class="order" href="https://wa.me/962798824216?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D9%84%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3%20-%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%A3%D9%88%D9%84" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+        اطلب الآن عبر واتساب
+      </a>
+    </div>
+    <button class="backbtn bottom" type="button">→ رجوع للمكتبة</button>
+  </section>
+
+  <!-- ===== Grade 6 · Semester 2 ===== -->
+  <section class="book-sec" id="g6s2">
+    <button class="backbtn" type="button">→ رجوع للمكتبة</button>
+    <h2>الدوسية الشاملة للغة الإنجليزية<br>الصف السادس – الفصل الثاني</h2>
+    <div class="sub">Jordan Team Together 6 · النسخة الأخيرة</div>
+
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="book3d">
+        <div class="face f-front" style="background-image:url(img/g6s2/front.jpg)"></div>
+        <div class="face f-back" style="background-image:url(img/g6s2/back.jpg)"></div>
+        <div class="face f-spine" style="background-image:url(img/g6s2/spine.jpg)"></div>
+        <div class="face f-pages"></div><div class="face f-top"></div><div class="face f-bottom"></div>
+      </div>
+    </div>
+    <span class="hint">👆 حرّك الكتاب بإصبعك</span>
+
+    <div class="block">
+      <h4>عن الدوسية</h4>
+      <p class="about">كل ما يحتاجه طالب الصف السادس في كتاب واحد. الدوسية بتشرح المنهاج كاملاً بالعربي خطوة بخطوة، فبيقدر الطالب يدرس لحاله، وبيقدر الأهل يتابعوا معه بسهولة حتى لو لغتهم الإنجليزية ضعيفة.</p>
+      <ul class="feat">
+        <li>توضيح وحل جميع تمارين كتاب الطالب وكتاب الأنشطة، مع الترجمة.</li>
+        <li>معاني المفردات كاملة، مدعّمة بالصور.</li>
+        <li>أوراق عمل على النصوص والقصص + نموذج لحل المشروع.</li>
+        <li>شرح مفصّل للقواعد + أوراق عمل مع الإجابات.</li>
+      </ul>
+      <div class="facts" style="grid-template-columns:repeat(3,1fr)">
+        <div><b dir="ltr">141</b><small>صفحة</small></div>
+        <div><b dir="ltr">5</b><small>وحدات</small></div>
+        <div><b dir="ltr">A4</b><small>طباعة ملوّنة</small></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>شوف الدوسية من جوا</h4>
+      <div class="swipe" style="margin-bottom:6px">14 صفحة مختارة بجودة عالية</div>
+      <h5 class="gt">البداية <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g6s2/p1.jpg"><img src="img/g6s2/t_p1.jpg" alt="فهرس المحتويات" loading="lazy"><figcaption>فهرس المحتويات</figcaption></figure>
+        <figure data-full="img/g6s2/p15.jpg"><img src="img/g6s2/t_p15.jpg" alt="مفردات الوحدة بالصور" loading="lazy"><figcaption>مفردات الوحدة بالصور</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الطالب مشروح ومترجم <small>(6 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g6s2/p17.jpg"><img src="img/g6s2/t_p17.jpg" alt="افتتاح الوحدة" loading="lazy"><figcaption>افتتاح الوحدة</figcaption></figure>
+        <figure data-full="img/g6s2/p21.jpg"><img src="img/g6s2/t_p21.jpg" alt="القصة مع الترجمة" loading="lazy"><figcaption>القصة مع الترجمة</figcaption></figure>
+        <figure data-full="img/g6s2/p23.jpg"><img src="img/g6s2/t_p23.jpg" alt="ورقة عمل القصة" loading="lazy"><figcaption>ورقة عمل القصة</figcaption></figure>
+        <figure data-full="img/g6s2/p25.jpg"><img src="img/g6s2/t_p25.jpg" alt="الثقافة: الأزياء التقليدية" loading="lazy"><figcaption>الثقافة: الأزياء التقليدية</figcaption></figure>
+        <figure data-full="img/g6s2/p27.jpg"><img src="img/g6s2/t_p27.jpg" alt="نموذج حل المشروع" loading="lazy"><figcaption>نموذج حل المشروع</figcaption></figure>
+        <figure data-full="img/g6s2/p29.jpg"><img src="img/g6s2/t_p29.jpg" alt="القراءة: نصوص معلوماتية" loading="lazy"><figcaption>القراءة: نصوص معلوماتية</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الأنشطة مع الحلول <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g6s2/p33.jpg"><img src="img/g6s2/t_p33.jpg" alt="المفردات" loading="lazy"><figcaption>المفردات</figcaption></figure>
+        <figure data-full="img/g6s2/p35.jpg"><img src="img/g6s2/t_p35.jpg" alt="القواعد" loading="lazy"><figcaption>القواعد</figcaption></figure>
+        <figure data-full="img/g6s2/p38.jpg"><img src="img/g6s2/t_p38.jpg" alt="الثقافة" loading="lazy"><figcaption>الثقافة</figcaption></figure>
+      </div>
+      <h5 class="gt">القواعد وأوراق العمل <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g6s2/p42.jpg"><img src="img/g6s2/t_p42.jpg" alt="شرح القواعد" loading="lazy"><figcaption>شرح القواعد</figcaption></figure>
+        <figure data-full="img/g6s2/p43.jpg"><img src="img/g6s2/t_p43.jpg" alt="ورقة عمل القواعد" loading="lazy"><figcaption>ورقة عمل القواعد</figcaption></figure>
+        <figure data-full="img/g6s2/p46.jpg"><img src="img/g6s2/t_p46.jpg" alt="الإجابات" loading="lazy"><figcaption>الإجابات</figcaption></figure>
+      </div>
+      <div class="swipe">⟵ اسحب لتشوف باقي الصفحات · اكبس على الصفحة لتكبيرها</div>
+    </div>
+
+
+    <div class="price">
+      <div class="amt">4 <small>دنانير</small></div>
+      <div class="del">+ 2 دينار توصيل لجميع مناطق المملكة</div>
+      <a class="order" href="https://wa.me/962798824216?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D9%84%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3%20-%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+        اطلب الآن عبر واتساب
+      </a>
+    </div>
+    <button class="backbtn bottom" type="button">→ رجوع للمكتبة</button>
+  </section>
+
+  <!-- ===== Grade 10 · Semester 1 ===== -->
+  <section class="book-sec" id="g10s1">
+    <button class="backbtn" type="button">→ رجوع للمكتبة</button>
+    <h2>الدوسية الشاملة للغة الإنجليزية<br>الصف العاشر – الفصل الأول</h2>
+    <div class="sub">Jordan High Note 10 · النسخة الأخيرة</div>
+
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="book3d" style="--bd:20px">
+        <div class="face f-front" style="background-image:url(img/g10s1/front.jpg)"></div>
+        <div class="face f-back" style="background-image:url(img/g10s1/back.jpg)"></div>
+        <div class="face f-spine" style="background-image:url(img/g10s1/spine.jpg)"></div>
+        <div class="face f-pages"></div><div class="face f-top"></div><div class="face f-bottom"></div>
+      </div>
+    </div>
+    <span class="hint">👆 حرّك الكتاب بإصبعك</span>
+
+    <div class="block">
+      <h4>عن الدوسية</h4>
+      <p class="about">كل ما يحتاجه طالب الصف العاشر في كتاب واحد. الدوسية بتشرح المنهاج كاملاً بالعربي خطوة بخطوة: كتاب الطالب وكتاب التمارين والقواعد والمحادثة والكتابة، فبيدرس الطالب لحاله بثقة.</p>
+      <ul class="feat">
+        <li>ترجمة وتوضيح جميع تمارين كتاب الطالب وكتاب التمارين بدون استثناء، مع الإجابات.</li>
+        <li>معاني المفردات كاملة باللغتين.</li>
+        <li>شرح النصوص + أوراق عمل مكثّفة على النصوص والمفردات + استخراجات.</li>
+        <li>شرح جميع دروس القواعد مدعّماً بخرائط ذهنية + أوراق عمل مكثّفة مع الإجابات وتبرير كل إجابة بالتفصيل.</li>
+        <li>شرح جميع دروس المحادثة والكتابة بالتفصيل وبأسلوب مبسّط.</li>
+      </ul>
+      <div class="facts" style="grid-template-columns:repeat(3,1fr)">
+        <div><b dir="ltr">252</b><small>صفحة</small></div>
+        <div><b dir="ltr">5</b><small>وحدات</small></div>
+        <div><b dir="ltr">A4</b><small>طباعة ملوّنة</small></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>شوف الدوسية من جوا</h4>
+      <div class="swipe" style="margin-bottom:6px">15 صفحة مختارة بجودة عالية</div>
+      <h5 class="gt">البداية <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g10s1/p1.jpg"><img src="img/g10s1/t_p1.jpg" alt="فهرس المحتويات" loading="lazy"><figcaption>فهرس المحتويات</figcaption></figure>
+        <figure data-full="img/g10s1/p2.jpg"><img src="img/g10s1/t_p2.jpg" alt="مفردات الوحدة" loading="lazy"><figcaption>مفردات الوحدة</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الطالب مشروح ومترجم <small>(6 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g10s1/p4.jpg"><img src="img/g10s1/t_p4.jpg" alt="افتتاح الوحدة" loading="lazy"><figcaption>افتتاح الوحدة</figcaption></figure>
+        <figure data-full="img/g10s1/p6.jpg"><img src="img/g10s1/t_p6.jpg" alt="ورقة عمل القراءة" loading="lazy"><figcaption>ورقة عمل القراءة</figcaption></figure>
+        <figure data-full="img/g10s1/p9.jpg"><img src="img/g10s1/t_p9.jpg" alt="المفردات" loading="lazy"><figcaption>المفردات</figcaption></figure>
+        <figure data-full="img/g10s1/p14.jpg"><img src="img/g10s1/t_p14.jpg" alt="القراءة والمفردات" loading="lazy"><figcaption>القراءة والمفردات</figcaption></figure>
+        <figure data-full="img/g10s1/p22.jpg"><img src="img/g10s1/t_p22.jpg" alt="المحادثة" loading="lazy"><figcaption>المحادثة</figcaption></figure>
+        <figure data-full="img/g10s1/p23.jpg"><img src="img/g10s1/t_p23.jpg" alt="الكتابة: إيميل غير رسمي" loading="lazy"><figcaption>الكتابة: إيميل غير رسمي</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب التمارين مع الحلول <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g10s1/p27.jpg"><img src="img/g10s1/t_p27.jpg" alt="كتاب التمارين" loading="lazy"><figcaption>كتاب التمارين</figcaption></figure>
+        <figure data-full="img/g10s1/p28.jpg"><img src="img/g10s1/t_p28.jpg" alt="المفردات والقواعد" loading="lazy"><figcaption>المفردات والقواعد</figcaption></figure>
+        <figure data-full="img/g10s1/p31.jpg"><img src="img/g10s1/t_p31.jpg" alt="المفردات" loading="lazy"><figcaption>المفردات</figcaption></figure>
+      </div>
+      <h5 class="gt">القواعد وأوراق العمل <small>(4 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g10s1/p40.jpg"><img src="img/g10s1/t_p40.jpg" alt="شرح القواعد" loading="lazy"><figcaption>شرح القواعد</figcaption></figure>
+        <figure data-full="img/g10s1/p43.jpg"><img src="img/g10s1/t_p43.jpg" alt="كل القاعدة بجدول واحد" loading="lazy"><figcaption>كل القاعدة بجدول واحد</figcaption></figure>
+        <figure data-full="img/g10s1/p44.jpg"><img src="img/g10s1/t_p44.jpg" alt="خريطة ذهنية" loading="lazy"><figcaption>خريطة ذهنية</figcaption></figure>
+        <figure data-full="img/g10s1/p46.jpg"><img src="img/g10s1/t_p46.jpg" alt="الإجابات" loading="lazy"><figcaption>الإجابات</figcaption></figure>
+      </div>
+      <div class="swipe">⟵ اسحب لتشوف باقي الصفحات · اكبس على الصفحة لتكبيرها</div>
+    </div>
+
+    <div class="block">
+      <h4>فيديو عن الدوسية</h4>
+      <div class="vids">
+        <div style="flex:0 0 100%;scroll-snap-align:center"><div class="video" style="flex:none"><video src="video/g10s11.mp4" poster="img/g10s1/poster1.jpg" controls playsinline preload="none" controlsList="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video></div></div>
+      </div>
+    </div>
+
+    <div class="price">
+      <div class="amt">5 <small>دنانير</small></div>
+      <div class="del">+ 2 دينار توصيل لجميع مناطق المملكة</div>
+      <a class="order" href="https://wa.me/962798824216?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D9%84%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1%20-%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%A3%D9%88%D9%84" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+        اطلب الآن عبر واتساب
+      </a>
+    </div>
+    <button class="backbtn bottom" type="button">→ رجوع للمكتبة</button>
+  </section>
+
+  <!-- ===== Grade 10 · Semester 2 ===== -->
+  <section class="book-sec" id="g10s2">
+    <button class="backbtn" type="button">→ رجوع للمكتبة</button>
+    <h2>الدوسية الشاملة للغة الإنجليزية<br>الصف العاشر – الفصل الثاني</h2>
+    <div class="sub">Jordan High Note 10 · النسخة الأخيرة</div>
+
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="book3d" style="--bd:20px">
+        <div class="face f-front" style="background-image:url(img/g10s2/front.jpg)"></div>
+        <div class="face f-back" style="background-image:url(img/g10s2/back.jpg)"></div>
+        <div class="face f-spine" style="background-image:url(img/g10s2/spine.jpg)"></div>
+        <div class="face f-pages"></div><div class="face f-top"></div><div class="face f-bottom"></div>
+      </div>
+    </div>
+    <span class="hint">👆 حرّك الكتاب بإصبعك</span>
+
+    <div class="block">
+      <h4>عن الدوسية</h4>
+      <p class="about">كل ما يحتاجه طالب الصف العاشر في كتاب واحد. الدوسية بتشرح المنهاج كاملاً بالعربي خطوة بخطوة: كتاب الطالب وكتاب التمارين والقواعد والمحادثة والكتابة، فبيدرس الطالب لحاله بثقة.</p>
+      <ul class="feat">
+        <li>ترجمة وتوضيح جميع تمارين كتاب الطالب وكتاب التمارين بدون استثناء، مع الإجابات.</li>
+        <li>معاني المفردات كاملة باللغتين.</li>
+        <li>شرح النصوص + أوراق عمل مكثّفة على النصوص والمفردات + استخراجات.</li>
+        <li>شرح جميع دروس القواعد مدعّماً بخرائط ذهنية + أوراق عمل مكثّفة مع الإجابات وتبرير كل إجابة بالتفصيل.</li>
+        <li>شرح جميع دروس المحادثة والكتابة بالتفصيل وبأسلوب مبسّط.</li>
+      </ul>
+      <div class="facts" style="grid-template-columns:repeat(3,1fr)">
+        <div><b dir="ltr">249</b><small>صفحة</small></div>
+        <div><b dir="ltr">5</b><small>وحدات</small></div>
+        <div><b dir="ltr">A4</b><small>طباعة ملوّنة</small></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>شوف الدوسية من جوا</h4>
+      <div class="swipe" style="margin-bottom:6px">15 صفحة مختارة بجودة عالية</div>
+      <h5 class="gt">البداية <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g10s2/p1.jpg"><img src="img/g10s2/t_p1.jpg" alt="فهرس المحتويات" loading="lazy"><figcaption>فهرس المحتويات</figcaption></figure>
+        <figure data-full="img/g10s2/p2.jpg"><img src="img/g10s2/t_p2.jpg" alt="مفردات الوحدة" loading="lazy"><figcaption>مفردات الوحدة</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الطالب مشروح ومترجم <small>(6 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g10s2/p4.jpg"><img src="img/g10s2/t_p4.jpg" alt="افتتاح الوحدة" loading="lazy"><figcaption>افتتاح الوحدة</figcaption></figure>
+        <figure data-full="img/g10s2/p8.jpg"><img src="img/g10s2/t_p8.jpg" alt="المفردات والقواعد" loading="lazy"><figcaption>المفردات والقواعد</figcaption></figure>
+        <figure data-full="img/g10s2/p11.jpg"><img src="img/g10s2/t_p11.jpg" alt="القراءة والمفردات" loading="lazy"><figcaption>القراءة والمفردات</figcaption></figure>
+        <figure data-full="img/g10s2/p13.jpg"><img src="img/g10s2/t_p13.jpg" alt="الاستماع والمفردات" loading="lazy"><figcaption>الاستماع والمفردات</figcaption></figure>
+        <figure data-full="img/g10s2/p19.jpg"><img src="img/g10s2/t_p19.jpg" alt="المحادثة" loading="lazy"><figcaption>المحادثة</figcaption></figure>
+        <figure data-full="img/g10s2/p23.jpg"><img src="img/g10s2/t_p23.jpg" alt="الكتابة: مقال" loading="lazy"><figcaption>الكتابة: مقال</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب التمارين مع الحلول <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g10s2/p26.jpg"><img src="img/g10s2/t_p26.jpg" alt="كتاب التمارين" loading="lazy"><figcaption>كتاب التمارين</figcaption></figure>
+        <figure data-full="img/g10s2/p27.jpg"><img src="img/g10s2/t_p27.jpg" alt="المفردات والقواعد" loading="lazy"><figcaption>المفردات والقواعد</figcaption></figure>
+        <figure data-full="img/g10s2/p30.jpg"><img src="img/g10s2/t_p30.jpg" alt="الاستماع والمفردات" loading="lazy"><figcaption>الاستماع والمفردات</figcaption></figure>
+      </div>
+      <h5 class="gt">القواعد وأوراق العمل <small>(4 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g10s2/p39.jpg"><img src="img/g10s2/t_p39.jpg" alt="شرح الجمل الشرطية" loading="lazy"><figcaption>شرح الجمل الشرطية</figcaption></figure>
+        <figure data-full="img/g10s2/p42.jpg"><img src="img/g10s2/t_p42.jpg" alt="خريطة ذهنية" loading="lazy"><figcaption>خريطة ذهنية</figcaption></figure>
+        <figure data-full="img/g10s2/p43.jpg"><img src="img/g10s2/t_p43.jpg" alt="تمارين القواعد" loading="lazy"><figcaption>تمارين القواعد</figcaption></figure>
+        <figure data-full="img/g10s2/p44.jpg"><img src="img/g10s2/t_p44.jpg" alt="الإجابات" loading="lazy"><figcaption>الإجابات</figcaption></figure>
+      </div>
+      <div class="swipe">⟵ اسحب لتشوف باقي الصفحات · اكبس على الصفحة لتكبيرها</div>
+    </div>
+
+    <div class="block">
+      <h4>فيديو عن الدوسية</h4>
+      <div class="vids">
+        <div style="flex:0 0 100%;scroll-snap-align:center"><div class="video" style="flex:none"><video src="video/g10s21.mp4" poster="img/g10s2/poster1.jpg" controls playsinline preload="none" controlsList="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video></div></div>
+      </div>
+    </div>
+
+    <div class="price">
+      <div class="amt">5 <small>دنانير</small></div>
+      <div class="del">+ 2 دينار توصيل لجميع مناطق المملكة</div>
+      <a class="order" href="https://wa.me/962798824216?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D9%84%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1%20-%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+        اطلب الآن عبر واتساب
+      </a>
+    </div>
+    <button class="backbtn bottom" type="button">→ رجوع للمكتبة</button>
+  </section>
+
+  <!-- ===== Grade 11 · Semester 1 ===== -->
+  <section class="book-sec" id="g11s1">
+    <button class="backbtn" type="button">→ رجوع للمكتبة</button>
+    <h2>الدوسية الشاملة للغة الإنجليزية<br>الصف الحادي عشر – الفصل الأول</h2>
+    <div class="sub">Jordan High Note 11 · الوحدات 1–5 + ركن الثقافة والأدب</div>
+
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="book3d" style="--bd:24px">
+        <div class="face f-front" style="background-image:url(img/g11s1/front.jpg)"></div>
+        <div class="face f-back" style="background-image:url(img/g11s1/back.jpg)"></div>
+        <div class="face f-spine" style="background-image:url(img/g11s1/spine.jpg)"></div>
+        <div class="face f-pages"></div><div class="face f-top"></div><div class="face f-bottom"></div>
+      </div>
+    </div>
+    <span class="hint">👆 حرّك الكتاب بإصبعك</span>
+
+    <div class="block">
+      <h4>عن الدوسية</h4>
+      <p class="about">كل ما يحتاجه طالب الصف الحادي عشر (الأول ثانوي) في كتاب واحد: ترجمة وشرح كامل لكتاب الطالب وكتاب التمارين، وقواعد مشروحة بالتفصيل، وأسئلة على نمط امتحان الوزارة بتجهّزه من هلأ للتوجيهي.</p>
+      <ul class="feat">
+        <li>قوائم مفردات وتعابير كل وحدة مع المعنى والتعريف.</li>
+        <li>صفحات كتاب الطالب مرتّبة بالإنجليزي والعربي جنبًا إلى جنب، مع حلول كتاب الطالب وكتاب التمارين كاملة.</li>
+        <li>الإجابات النموذجية بالأحمر مع ترجمة مميّزة.</li>
+        <li>شرح قواعد تفاعلي مفصّل، وتمارين «اختبر نفسك» قبل كل قاعدة.</li>
+        <li>ورقة نمط وزاري بعد كل نص قراءة وكل قاعدة.</li>
+        <li>جسور تربطك بمنهاج التوجيهي، وتنبيهات «الفخ» للأخطاء الشائعة.</li>
+        <li>المهارات الحياتية وركن الثقافة والأدب كاملة.</li>
+      </ul>
+      <div class="facts" style="grid-template-columns:repeat(3,1fr)">
+        <div><b dir="ltr">301</b><small>صفحة</small></div>
+        <div><b dir="ltr">5</b><small>وحدات</small></div>
+        <div><b dir="ltr">A4</b><small>طباعة ملوّنة</small></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>شوف الدوسية من جوا</h4>
+      <div class="swipe" style="margin-bottom:6px">13 صفحة مختارة بجودة عالية</div>
+      <h5 class="gt">البداية <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g11s1/p1.jpg"><img src="img/g11s1/t_p1.jpg" alt="فهرس المحتويات" loading="lazy"><figcaption>فهرس المحتويات</figcaption></figure>
+        <figure data-full="img/g11s1/p2.jpg"><img src="img/g11s1/t_p2.jpg" alt="محتوى الوحدة" loading="lazy"><figcaption>محتوى الوحدة</figcaption></figure>
+        <figure data-full="img/g11s1/p3.jpg"><img src="img/g11s1/t_p3.jpg" alt="قائمة المفردات" loading="lazy"><figcaption>قائمة المفردات</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الطالب مترجم ومحلول <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g11s1/p6.jpg"><img src="img/g11s1/t_p6.jpg" alt="المفردات والقواعد" loading="lazy"><figcaption>المفردات والقواعد</figcaption></figure>
+        <figure data-full="img/g11s1/p15.jpg"><img src="img/g11s1/t_p15.jpg" alt="القراءة: تواصل الحيوانات" loading="lazy"><figcaption>القراءة: تواصل الحيوانات</figcaption></figure>
+        <figure data-full="img/g11s1/p33.jpg"><img src="img/g11s1/t_p33.jpg" alt="الاستماع والمفردات" loading="lazy"><figcaption>الاستماع والمفردات</figcaption></figure>
+      </div>
+      <h5 class="gt">القواعد والأسئلة الوزارية <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g11s1/p11.jpg"><img src="img/g11s1/t_p11.jpg" alt="شرح الأزمنة" loading="lazy"><figcaption>شرح الأزمنة</figcaption></figure>
+        <figure data-full="img/g11s1/p29.jpg"><img src="img/g11s1/t_p29.jpg" alt="الأسئلة الذيلية" loading="lazy"><figcaption>الأسئلة الذيلية</figcaption></figure>
+        <figure data-full="img/g11s1/p21.jpg"><img src="img/g11s1/t_p21.jpg" alt="ورقة نمط وزاري" loading="lazy"><figcaption>ورقة نمط وزاري</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب التمارين مع الإجابات <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g11s1/p43.jpg"><img src="img/g11s1/t_p43.jpg" alt="كتاب التمارين" loading="lazy"><figcaption>كتاب التمارين</figcaption></figure>
+        <figure data-full="img/g11s1/p45.jpg"><img src="img/g11s1/t_p45.jpg" alt="تمارين القواعد" loading="lazy"><figcaption>تمارين القواعد</figcaption></figure>
+      </div>
+      <h5 class="gt">ركن الثقافة والأدب <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g11s1/p274.jpg"><img src="img/g11s1/t_p274.jpg" alt="ركن الثقافة: شكسبير" loading="lazy"><figcaption>ركن الثقافة: شكسبير</figcaption></figure>
+        <figure data-full="img/g11s1/p279.jpg"><img src="img/g11s1/t_p279.jpg" alt="ركن الأدب" loading="lazy"><figcaption>ركن الأدب</figcaption></figure>
+      </div>
+      <div class="swipe">⟵ اسحب لتشوف باقي الصفحات · اكبس على الصفحة لتكبيرها</div>
+    </div>
+
+
+    <div class="price">
+      <div class="amt">6 <small>دنانير</small></div>
+      <div class="del">+ 2 دينار توصيل لجميع مناطق المملكة</div>
+      <a class="order" href="https://wa.me/962798824216?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D9%84%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AD%D8%A7%D8%AF%D9%8A%20%D8%B9%D8%B4%D8%B1%20-%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%A3%D9%88%D9%84" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+        اطلب الآن عبر واتساب
+      </a>
+    </div>
+    <button class="backbtn bottom" type="button">→ رجوع للمكتبة</button>
+  </section>
+
+  <!-- ===== Grade 11 · Semester 2 ===== -->
+  <section class="book-sec" id="g11s2">
+    <button class="backbtn" type="button">→ رجوع للمكتبة</button>
+    <h2>الدوسية الشاملة للغة الإنجليزية<br>الصف الحادي عشر – الفصل الثاني</h2>
+    <div class="sub">Jordan High Note 11 · الوحدات 6–10 + ركن الثقافة والأدب</div>
+
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="book3d" style="--bd:24px">
+        <div class="face f-front" style="background-image:url(img/g11s2/front.jpg)"></div>
+        <div class="face f-back" style="background-image:url(img/g11s2/back.jpg)"></div>
+        <div class="face f-spine" style="background-image:url(img/g11s2/spine.jpg)"></div>
+        <div class="face f-pages"></div><div class="face f-top"></div><div class="face f-bottom"></div>
+      </div>
+    </div>
+    <span class="hint">👆 حرّك الكتاب بإصبعك</span>
+
+    <div class="block">
+      <h4>عن الدوسية</h4>
+      <p class="about">كل ما يحتاجه طالب الصف الحادي عشر (الأول ثانوي) في كتاب واحد: ترجمة وشرح كامل لكتاب الطالب وكتاب التمارين، وقواعد مشروحة بالتفصيل، وأسئلة على نمط امتحان الوزارة بتجهّزه من هلأ للتوجيهي.</p>
+      <ul class="feat">
+        <li>قوائم مفردات وتعابير كل وحدة مع المعنى والتعريف.</li>
+        <li>صفحات كتاب الطالب مرتّبة بالإنجليزي والعربي جنبًا إلى جنب، مع حلول كتاب الطالب وكتاب التمارين كاملة.</li>
+        <li>الإجابات النموذجية بالأحمر مع ترجمة مميّزة.</li>
+        <li>شرح قواعد تفاعلي مفصّل، وتمارين «اختبر نفسك» قبل كل قاعدة.</li>
+        <li>ورقة نمط وزاري بعد كل نص قراءة وكل قاعدة.</li>
+        <li>جسور تربطك بمنهاج التوجيهي، وتنبيهات «الفخ» للأخطاء الشائعة.</li>
+        <li>المهارات الحياتية وركن الثقافة والأدب كاملة.</li>
+      </ul>
+      <div class="facts" style="grid-template-columns:repeat(3,1fr)">
+        <div><b dir="ltr">304</b><small>صفحة</small></div>
+        <div><b dir="ltr">5</b><small>وحدات</small></div>
+        <div><b dir="ltr">A4</b><small>طباعة ملوّنة</small></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>شوف الدوسية من جوا</h4>
+      <div class="swipe" style="margin-bottom:6px">13 صفحة مختارة بجودة عالية</div>
+      <h5 class="gt">البداية <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g11s2/p1.jpg"><img src="img/g11s2/t_p1.jpg" alt="فهرس المحتويات" loading="lazy"><figcaption>فهرس المحتويات</figcaption></figure>
+        <figure data-full="img/g11s2/p2.jpg"><img src="img/g11s2/t_p2.jpg" alt="محتوى الوحدة" loading="lazy"><figcaption>محتوى الوحدة</figcaption></figure>
+        <figure data-full="img/g11s2/p3.jpg"><img src="img/g11s2/t_p3.jpg" alt="قائمة المفردات" loading="lazy"><figcaption>قائمة المفردات</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب الطالب مترجم ومحلول <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g11s2/p8.jpg"><img src="img/g11s2/t_p8.jpg" alt="المفردات والقواعد" loading="lazy"><figcaption>المفردات والقواعد</figcaption></figure>
+        <figure data-full="img/g11s2/p28.jpg"><img src="img/g11s2/t_p28.jpg" alt="القراءة والمفردات" loading="lazy"><figcaption>القراءة والمفردات</figcaption></figure>
+        <figure data-full="img/g11s2/p42.jpg"><img src="img/g11s2/t_p42.jpg" alt="الكتابة" loading="lazy"><figcaption>الكتابة</figcaption></figure>
+      </div>
+      <h5 class="gt">القواعد والأسئلة الوزارية <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g11s2/p13.jpg"><img src="img/g11s2/t_p13.jpg" alt="شرح الأفعال الناقصة" loading="lazy"><figcaption>شرح الأفعال الناقصة</figcaption></figure>
+        <figure data-full="img/g11s2/p74.jpg"><img src="img/g11s2/t_p74.jpg" alt="الكلام المنقول" loading="lazy"><figcaption>الكلام المنقول</figcaption></figure>
+        <figure data-full="img/g11s2/p16.jpg"><img src="img/g11s2/t_p16.jpg" alt="ورقة نمط وزاري" loading="lazy"><figcaption>ورقة نمط وزاري</figcaption></figure>
+      </div>
+      <h5 class="gt">كتاب التمارين مع الإجابات <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g11s2/p51.jpg"><img src="img/g11s2/t_p51.jpg" alt="كتاب التمارين" loading="lazy"><figcaption>كتاب التمارين</figcaption></figure>
+        <figure data-full="img/g11s2/p53.jpg"><img src="img/g11s2/t_p53.jpg" alt="تمارين القواعد" loading="lazy"><figcaption>تمارين القواعد</figcaption></figure>
+      </div>
+      <h5 class="gt">ركن الثقافة والأدب <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/g11s2/p281.jpg"><img src="img/g11s2/t_p281.jpg" alt="ركن الثقافة: البرلمان الأردني" loading="lazy"><figcaption>ركن الثقافة: البرلمان الأردني</figcaption></figure>
+        <figure data-full="img/g11s2/p285.jpg"><img src="img/g11s2/t_p285.jpg" alt="ركن الأدب: روبرت فروست" loading="lazy"><figcaption>ركن الأدب: روبرت فروست</figcaption></figure>
+      </div>
+      <div class="swipe">⟵ اسحب لتشوف باقي الصفحات · اكبس على الصفحة لتكبيرها</div>
+    </div>
+
+    <div class="block">
+      <h4>فيديو عن الدوسية</h4>
+      <div class="vids">
+        <div style="flex:0 0 100%;scroll-snap-align:center"><div class="video" style="flex:none"><video src="video/g11s21.mp4" poster="img/g11s2/poster1.jpg" controls playsinline preload="none" controlsList="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video></div></div>
+      </div>
+    </div>
+
+    <div class="price">
+      <div class="amt">6 <small>دنانير</small></div>
+      <div class="del">+ 2 دينار توصيل لجميع مناطق المملكة</div>
+      <a class="order" href="https://wa.me/962798824216?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9%20%D9%84%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AD%D8%A7%D8%AF%D9%8A%20%D8%B9%D8%B4%D8%B1%20-%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+        اطلب الآن عبر واتساب
+      </a>
+    </div>
+    <button class="backbtn bottom" type="button">→ رجوع للمكتبة</button>
+  </section>
+
+  <!-- ===== Advanced Reading Foundation ===== -->
+  <section class="book-sec" id="rdg">
+    <button class="backbtn" type="button">→ رجوع للمكتبة</button>
+    <h2>تأسيس القراءة المتقدم</h2>
+    <div class="sub">English Reading Foundation · من الصفر إلى الإتقان</div>
+
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="book3d">
+        <div class="face f-front" style="background-image:url(img/rdg/front.jpg)"></div>
+        <div class="face f-back" style="background-image:url(img/rdg/back.jpg)"></div>
+        <div class="face f-spine" style="background-image:url(img/rdg/spine.jpg)"></div>
+        <div class="face f-pages"></div><div class="face f-top"></div><div class="face f-bottom"></div>
+      </div>
+    </div>
+    <span class="hint">👆 حرّك الكتاب بإصبعك</span>
+
+    <div class="block">
+      <h4>عن الكتاب</h4>
+      <p class="about">كتاب شامل لتعليم قراءة اللغة الإنجليزية، لكل من لا يتقن القراءة، طفلاً كان أو كبيراً. بيأخذ المتعلّم من أصوات الحروف لحد قراءة النصوص الطويلة بطلاقة، خطوة بخطوة، بترتيب مدروس ما بتظهر فيه أي كلمة قبل ما يتعلّم أصواتها.</p>
+      <ul class="feat">
+        <li>10 وحدات متدرّجة: من أصوات الحروف إلى القراءة بطلاقة.</li>
+        <li>قواعد ذهبية ثابتة وصحيحة، مجموعة كلها في آخر الكتاب.</li>
+        <li>صوت لكل درس برمز QR: أصوات الحروف والكلمات والقصص.</li>
+        <li>52 حلقة من مغامرات القطة Tip، مكتوبة فقط بما تعلّمه الطالب.</li>
+        <li>دليل لولي الأمر في كل وحدة، ليتابع مع ابنه بسهولة.</li>
+        <li>اختبار تحديد مستوى في البداية، واختبار لكل وحدة، وشهادة إتقان في النهاية.</li>
+      </ul>
+      <div class="facts">
+        <div><b>136</b><small>صفحة</small></div>
+        <div><b>10</b><small>وحدات</small></div>
+        <div><b>52</b><small>قصة</small></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>شوف الكتاب من جوا</h4>
+      <div class="swipe" style="margin-bottom:6px">11 صفحة مختارة بجودة عالية</div>
+      <h5 class="gt">البداية <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/rdg/p1.jpg"><img src="img/rdg/t_p1.jpg" alt="صفحة العنوان" loading="lazy"><figcaption>صفحة العنوان</figcaption></figure>
+        <figure data-full="img/rdg/p2.jpg"><img src="img/rdg/t_p2.jpg" alt="خريطة الكتاب" loading="lazy"><figcaption>خريطة الكتاب</figcaption></figure>
+        <figure data-full="img/rdg/p3.jpg"><img src="img/rdg/t_p3.jpg" alt="كيف تستخدم الكتاب" loading="lazy"><figcaption>كيف تستخدم الكتاب</figcaption></figure>
+      </div>
+      <h5 class="gt">الدروس <small>(5 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/rdg/p7.jpg"><img src="img/rdg/t_p7.jpg" alt="دليل ولي الأمر لكل وحدة" loading="lazy"><figcaption>دليل ولي الأمر لكل وحدة</figcaption></figure>
+        <figure data-full="img/rdg/p8.jpg"><img src="img/rdg/t_p8.jpg" alt="أصوات الحروف بالصور" loading="lazy"><figcaption>أصوات الحروف بالصور</figcaption></figure>
+        <figure data-full="img/rdg/p9.jpg"><img src="img/rdg/t_p9.jpg" alt="اقرأ مع Tip" loading="lazy"><figcaption>اقرأ مع Tip</figcaption></figure>
+        <figure data-full="img/rdg/p28.jpg"><img src="img/rdg/t_p28.jpg" alt="القاعدة الذهبية" loading="lazy"><figcaption>القاعدة الذهبية</figcaption></figure>
+        <figure data-full="img/rdg/p54.jpg"><img src="img/rdg/t_p54.jpg" alt="الأصوات الطويلة" loading="lazy"><figcaption>الأصوات الطويلة</figcaption></figure>
+      </div>
+      <h5 class="gt">القراءة بطلاقة <small>(3 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/rdg/p121.jpg"><img src="img/rdg/t_p121.jpg" alt="قصص طويلة" loading="lazy"><figcaption>قصص طويلة</figcaption></figure>
+        <figure data-full="img/rdg/p130.jpg"><img src="img/rdg/t_p130.jpg" alt="اختبار الوحدة" loading="lazy"><figcaption>اختبار الوحدة</figcaption></figure>
+        <figure data-full="img/rdg/p136.jpg"><img src="img/rdg/t_p136.jpg" alt="شهادة إتقان القراءة" loading="lazy"><figcaption>شهادة إتقان القراءة</figcaption></figure>
+      </div>
+      <div class="swipe">⟵ اسحب لتشوف باقي الصفحات · اكبس على الصفحة لتكبيرها</div>
+    </div>
+
+    <div class="block">
+      <h4>فيديو عن الكتاب</h4>
+      <div class="video"><video src="video/rdg.mp4" poster="img/rdg/poster.jpg" controls playsinline preload="none" controlsList="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video></div>
+    </div>
+
+    <div class="price">
+      <div class="amt">4 <small>دنانير</small></div>
+      <div class="del">+ 2 دينار توصيل لجميع مناطق المملكة</div>
+      <a class="order" href="https://wa.me/962798824216?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%83%D8%AA%D8%A7%D8%A8%20%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3%20%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D9%82%D8%AF%D9%85" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+        اطلب الآن عبر واتساب
+      </a>
+    </div>
+    <button class="backbtn bottom" type="button">→ رجوع للمكتبة</button>
+  </section>
+
+  <!-- ===== Let's Talk ===== -->
+  <section class="book-sec" id="lt">
+    <button class="backbtn" type="button">→ رجوع للمكتبة</button>
+    <h2>Let's Talk!<br>يلّا نحكي إنجليزي</h2>
+    <div class="sub">دوسية المحادثة الشاملة · من المبتدئ إلى المتقدم</div>
+
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="book3d">
+        <div class="face f-front" style="background-image:url(img/lt/front.jpg)"></div>
+        <div class="face f-back" style="background-image:url(img/lt/back.jpg)"></div>
+        <div class="face f-spine" style="background-image:url(img/lt/spine.jpg)"></div>
+        <div class="face f-pages"></div><div class="face f-top"></div><div class="face f-bottom"></div>
+      </div>
+    </div>
+    <span class="hint">👆 حرّك الكتاب بإصبعك</span>
+
+    <div class="block">
+      <h4>عن الدوسية</h4>
+      <p class="about">طفلك لا يقرأ فقط... طفلك يتكلّم! دوسية محادثة شاملة بتاخذ المتعلّم خطوة بخطوة من أول كلمة Hello لحد ما يعبّر عن رأيه ويناقش بثقة. بيرافقه فيها سارة وعمر اللذان يكبران معه من مستوى لمستوى، والببغاء Echo اللي بيسمع وبيكرّر.</p>
+      <ul class="feat">
+        <li>4 مستويات و40 وحدة من مواقف الحياة اليومية، من المبتدئ إلى المتقدم.</li>
+        <li>أكثر من 180 تسجيلاً صوتياً بنطق صحيح، بتسمعها بمسح رمز QR.</li>
+        <li>استمع وكرّر: عبارات مع ترجمتها، يسمعها الطالب ويكرّرها.</li>
+        <li>حوارات قصيرة من مواقف الحياة، وأسئلة مع جرس ليجيب الطالب بنفسه.</li>
+        <li>لعب أدوار يكمل فيه الطالب الحوار بصوته، وتحدّث حر في المستويين 3 و4.</li>
+        <li>اختبار تحديد مستوى، ونصيحة لولي الأمر بكل وحدة، وشهادة لكل مستوى.</li>
+      </ul>
+      <div class="facts" style="grid-template-columns:repeat(4,1fr)">
+        <div><b>152</b><small>صفحة</small></div>
+        <div><b>4</b><small>مستويات</small></div>
+        <div><b>40</b><small>وحدة</small></div>
+        <div><b dir="ltr">180+</b><small>تسجيل</small></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>شوف الدوسية من جوا</h4>
+      <div class="swipe" style="margin-bottom:6px">12 صفحة مختارة بجودة عالية</div>
+      <h5 class="gt">البداية <small>(5 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/lt/p1.jpg"><img src="img/lt/t_p1.jpg" alt="صفحة العنوان" loading="lazy"><figcaption>صفحة العنوان</figcaption></figure>
+        <figure data-full="img/lt/p2.jpg"><img src="img/lt/t_p2.jpg" alt="تعرّف على أصدقائك" loading="lazy"><figcaption>تعرّف على أصدقائك</figcaption></figure>
+        <figure data-full="img/lt/p3.jpg"><img src="img/lt/t_p3.jpg" alt="خريطة الرحلة" loading="lazy"><figcaption>خريطة الرحلة</figcaption></figure>
+        <figure data-full="img/lt/p4.jpg"><img src="img/lt/t_p4.jpg" alt="دليل ولي الأمر" loading="lazy"><figcaption>دليل ولي الأمر</figcaption></figure>
+        <figure data-full="img/lt/p8.jpg"><img src="img/lt/t_p8.jpg" alt="اختبار تحديد المستوى" loading="lazy"><figcaption>اختبار تحديد المستوى</figcaption></figure>
+      </div>
+      <h5 class="gt">من المستويات الأربعة <small>(5 صفحات)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/lt/p9.jpg"><img src="img/lt/t_p9.jpg" alt="المستوى الأول: Hello!" loading="lazy"><figcaption>المستوى الأول: Hello!</figcaption></figure>
+        <figure data-full="img/lt/p10.jpg"><img src="img/lt/t_p10.jpg" alt="حوار + اسأل وأجب" loading="lazy"><figcaption>حوار + اسأل وأجب</figcaption></figure>
+        <figure data-full="img/lt/p48.jpg"><img src="img/lt/t_p48.jpg" alt="المستوى الثاني: في المطعم" loading="lazy"><figcaption>المستوى الثاني: في المطعم</figcaption></figure>
+        <figure data-full="img/lt/p77.jpg"><img src="img/lt/t_p77.jpg" alt="المستوى الثالث: السفر" loading="lazy"><figcaption>المستوى الثالث: السفر</figcaption></figure>
+        <figure data-full="img/lt/p113.jpg"><img src="img/lt/t_p113.jpg" alt="المستوى الرابع: المناظرة" loading="lazy"><figcaption>المستوى الرابع: المناظرة</figcaption></figure>
+      </div>
+      <h5 class="gt">النهاية <small>(صفحتين)</small></h5>
+      <div class="gallery">
+        <figure data-full="img/lt/p149.jpg"><img src="img/lt/t_p149.jpg" alt="خريطة إنجازي" loading="lazy"><figcaption>خريطة إنجازي</figcaption></figure>
+        <figure data-full="img/lt/p150.jpg"><img src="img/lt/t_p150.jpg" alt="شهادات المستويات" loading="lazy"><figcaption>شهادات المستويات</figcaption></figure>
+      </div>
+      <div class="swipe">⟵ اسحب لتشوف باقي الصفحات · اكبس على الصفحة لتكبيرها</div>
+    </div>
+
+    <div class="block">
+      <h4>فيديوهات عن الدوسية</h4>
+      <div class="vids">
+        <div style="flex:0 0 78%;scroll-snap-align:center"><div class="video" style="flex:none"><video src="video/lt1.mp4" poster="img/lt/poster1.jpg" controls playsinline preload="none" controlsList="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video></div><div class="vt">فيديو 1</div></div>
+        <div style="flex:0 0 78%;scroll-snap-align:center"><div class="video" style="flex:none"><video src="video/lt2.mp4" poster="img/lt/poster2.jpg" controls playsinline preload="none" controlsList="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video></div><div class="vt">فيديو 2</div></div>
+        <div style="flex:0 0 78%;scroll-snap-align:center"><div class="video" style="flex:none"><video src="video/lt3.mp4" poster="img/lt/poster3.jpg" controls playsinline preload="none" controlsList="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video></div><div class="vt">فيديو 3</div></div>
+      </div>
+      <div class="swipe">⟵ اسحب لتشوف باقي الفيديوهات</div>
+    </div>
+
+    <div class="price">
+      <div class="amt">4 <small>دنانير</small></div>
+      <div class="del">+ 2 دينار توصيل لجميع مناطق المملكة</div>
+      <a class="order" href="https://wa.me/962798824216?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AF%D9%88%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%AF%D8%AB%D8%A9%20%C2%AB%D9%8A%D9%84%D9%91%D8%A7%20%D9%86%D8%AD%D9%83%D9%8A%20%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%C2%BB" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+        اطلب الآن عبر واتساب
+      </a>
+    </div>
+    <button class="backbtn bottom" type="button">→ رجوع للمكتبة</button>
+  </section>
+
+</main>
+
+<footer>
+  <div>للطلب والاستفسار: <a href="https://wa.me/962798824216" target="_blank" rel="noopener">0798824216</a></div>
+  <div class="cr">© جميع الحقوق محفوظة للمعلمة أماني شرايره</div>
+</footer>
+
+<div class="lb" id="lb">
+  <button class="x" aria-label="إغلاق">✕</button>
+  <button class="pv" aria-label="السابق">›</button>
+  <button class="nx" aria-label="التالي">‹</button>
+  <img alt="">
+  <div class="cap"></div>
+</div>
+
+<script>
+/* 3D books */
+document.querySelectorAll('.stage').forEach(function(stage){
+  var book=stage.querySelector('.book3d'), base=24, rot=base, dragging=false, lastX=0, idle=0, t=0;
+  function apply(){ book.style.transform='rotateX(4deg) rotateY('+rot+'deg)'; }
+  (function loop(){
+    if(!dragging){ idle++; if(idle>90){ t+=0.012; var aim=base+Math.sin(t)*14; rot+=(aim-rot)*0.04; } apply(); }
+    requestAnimationFrame(loop);
+  })();
+  function down(x){ dragging=true; lastX=x; }
+  function move(x){ if(!dragging) return; rot+=(x-lastX)*0.6; lastX=x; idle=0; apply(); }
+  function up(){ if(!dragging) return; dragging=false; idle=0; rot=((rot%360)+360)%360; if(rot>180) rot-=360; t=0; }
+  stage.addEventListener('mousedown',function(e){down(e.clientX)});
+  window.addEventListener('mousemove',function(e){move(e.clientX)});
+  window.addEventListener('mouseup',up);
+  stage.addEventListener('touchstart',function(e){down(e.touches[0].clientX)},{passive:true});
+  stage.addEventListener('touchmove',function(e){move(e.touches[0].clientX)},{passive:true});
+  stage.addEventListener('touchend',up);
+});
+
+/* lightbox */
+(function(){
+  var lb=document.getElementById('lb'), img=lb.querySelector('img'), cap=lb.querySelector('.cap'), list=[], i=0, sx=0;
+  function show(){ img.src=list[i].src; cap.textContent=list[i].cap+'  ('+(i+1)+' / '+list.length+')'; }
+  document.querySelectorAll('.book-sec').forEach(function(g){
+    var figs=[].slice.call(g.querySelectorAll('.gallery figure'));
+    figs.forEach(function(f,k){ f.addEventListener('click',function(){
+      list=figs.map(function(x){return {src:x.getAttribute('data-full')||x.querySelector('img').src,cap:x.querySelector('figcaption').textContent}});
+      i=k; show(); lb.classList.add('on'); }); });
+  });
+  function go(d){ i=(i+d+list.length)%list.length; show(); }
+  lb.querySelector('.x').onclick=function(){lb.classList.remove('on')};
+  lb.querySelector('.nx').onclick=function(e){e.stopPropagation();go(1)};
+  lb.querySelector('.pv').onclick=function(e){e.stopPropagation();go(-1)};
+  lb.addEventListener('click',function(e){ if(e.target===lb) lb.classList.remove('on'); });
+  lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){ var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50) go(dx>0?1:-1); });
+  document.addEventListener('keydown',function(e){ if(!lb.classList.contains('on')) return;
+    if(e.key==='Escape') lb.classList.remove('on'); if(e.key==='ArrowLeft') go(1); if(e.key==='ArrowRight') go(-1); });
+})();
+
+/* open one book at a time */
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('.book-sec'));
+  var shelfTop=document.querySelector('h3.sec');
+  function closeAll(){ secs.forEach(function(s){ s.classList.remove('open'); var v=s.querySelectorAll('video'); for(var i=0;i<v.length;i++){ try{v[i].pause();}catch(e){} } }); }
+  function openBook(id,push){
+    var s=document.getElementById(id); if(!s||!s.classList.contains('book-sec')) return;
+    closeAll(); s.classList.add('open');
+    if(push){ try{ history.pushState(null,'','#'+id); }catch(e){} }
+    s.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function back(){
+    closeAll();
+    try{ history.pushState(null,'',location.pathname+location.search); }catch(e){}
+    shelfTop.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.querySelectorAll('.shelf a').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); openBook(a.getAttribute('href').slice(1),true); });
+  });
+  document.querySelectorAll('.backbtn').forEach(function(b){ b.addEventListener('click',back); });
+  window.addEventListener('popstate',function(){ var id=location.hash.slice(1); if(id) openBook(id,false); else { closeAll(); } });
+  if(location.hash.length>1) openBook(location.hash.slice(1),false);
+})();
+</script>
+</body>
+</html>
