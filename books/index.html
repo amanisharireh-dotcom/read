@@ -108,6 +108,14 @@
          text-decoration:none;font-size:20px;font-weight:700;padding:12px;border-radius:16px;box-shadow:0 4px 12px rgba(31,168,85,.35)}
   .order svg{width:26px;height:26px;fill:#fff}
 
+  /* transparent shield over images */
+  .gallery figure{position:relative}
+  .gallery figure::after{content:"";position:absolute;left:0;right:0;top:0;bottom:34px;background:rgba(255,255,255,0);-webkit-touch-callout:none}
+  .shelf a{position:relative}
+  .shelf a::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,0);-webkit-touch-callout:none}
+  .lbwrap{position:relative;display:inline-block;line-height:0}
+  .lbwrap::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,0);-webkit-touch-callout:none}
+  img{pointer-events:none}
   /* lightbox */
   .lb{position:fixed;inset:0;background:rgba(15,8,35,.97);display:none;align-items:center;justify-content:center;z-index:50;touch-action:pinch-zoom}
   .lb.on{display:flex}
@@ -123,7 +131,7 @@
   footer .cr{opacity:.8;font-size:13px;margin-top:6px}
 </style>
 </head>
-<body oncontextmenu="return false">
+<body oncontextmenu="return false" ondragstart="return false" onselectstart="return false">
 
 <header>
   <h1>مكتبة المعلمة أماني شرايره</h1>
@@ -1322,7 +1330,7 @@
   <button class="x" aria-label="إغلاق">✕</button>
   <button class="pv" aria-label="السابق">›</button>
   <button class="nx" aria-label="التالي">‹</button>
-  <img alt="">
+  <div class="lbwrap"><img alt=""></div>
   <div class="cap"></div>
 </div>
 
