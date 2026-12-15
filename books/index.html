@@ -2447,9 +2447,15 @@ document.querySelectorAll('.stage').forEach(function(stage){
   function closeAll(){ secs.forEach(function(s){ s.classList.remove('open'); var v=s.querySelectorAll('video'); for(var i=0;i<v.length;i++){ try{v[i].pause();}catch(e){} } }); }
   function openBook(id,push){
     var s=document.getElementById(id); if(!s||!s.classList.contains('book-sec')) return;
-    closeAll(); s.classList.add('open');
+    closeAll(); s.classList.add('open'); track(id,s);
     if(push){ try{ history.pushState(null,'','#'+id); }catch(e){} }
     s.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function track(id,s){
+    var t=(s.querySelector('h2')||{}).textContent||id;
+    var f=function(){ try{ window.goatcounter.count({path:'/read/books/'+id,title:t.replace(/\s+/g,' ').trim()}); }catch(e){} };
+    if(window.goatcounter&&window.goatcounter.count) f();
+    else window.addEventListener('load',function(){ setTimeout(function(){ if(window.goatcounter&&window.goatcounter.count) f(); },300); });
   }
   function back(){
     closeAll();
@@ -2464,5 +2470,6 @@ document.querySelectorAll('.stage').forEach(function(stage){
   if(location.hash.length>1) openBook(location.hash.slice(1),false);
 })();
 </script>
+<script data-goatcounter="https://amani-.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
